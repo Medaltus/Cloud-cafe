@@ -1407,7 +1407,7 @@ details.inci-toggle[open] summary::before{content:'▾ ';}
     <div class="sb-brand-logo" style="display:flex;align-items:center;gap:6px;">
       <img src="cloud-cafe-logo.svg" alt="Cloud Cafe" style="height:18px;width:auto;filter:brightness(0) invert(1);">
       <span style="color:var(--green);">•</span>
-      <img src="/reports/Medaltus_Typeface Logo_dark bground_RGB.svg" alt="Medaltus" style="height:18px;width:auto;">
+      <img src="Medaltus_Typeface%20Logo_dark%20bground_RGB.png" alt="Medaltus" style="height:18px;width:auto;">
     </div>
     <div class="sb-brand-sub">Brand Dashboard</div>
   </div>
@@ -16874,7 +16874,7 @@ function csRenderReviewThemesCard(themeRow, productReviews) {
   const resolved = (Array.isArray(themes) ? themes : []).filter(t => t && t.status === 'resolved');
   let sub = '', body;
   if (!active.length && !resolved.length) {
-    body = muted('Themes for this product will appear after the next review-themes run.');
+    return ''; // nothing to show yet — hide the card rather than show a placeholder to customers
   } else {
     const runIso = String(themeRow.date || themeRow.uploaded_at || '').slice(0, 10);
     const runT = Date.parse(runIso + 'T12:00:00') || Date.now();
@@ -16901,7 +16901,7 @@ function csRenderReviewThemesCard(themeRow, productReviews) {
     }).join('');
     const res = resolved.length
       ? `<div style="font-size:11px;color:var(--muted);margin-top:10px;">No longer showing up in recent reviews: ${resolved.map(r => csEscapeHtml(r.theme || '')).join(' · ')}</div>` : '';
-    body = (rows || muted('No current themes — everything previously flagged has been resolved.')) + res;
+    body = (rows || muted('No recurring themes in recent reviews.')) + res;
   }
   return `<div class="card" style="margin-bottom:16px;">
     <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
