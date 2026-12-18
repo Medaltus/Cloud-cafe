@@ -20071,8 +20071,9 @@ async function runInsightAnalysis() {
     const ins=await callClaudeForInsights(sum,'','');
     st.textContent='Updating dashboard\u2026';
     injectInsights(ins);
-    st.textContent='Saving\u2026';
-    await saveUploadsToSheet(sum,ins);
+    // Removed 2026-12-18: the saveUploadsToSheet(sum,ins) call. /api/write-uploads
+    // does not exist for Cloud Cafe and Run Analysis no longer uses uploaded
+    // reports; /api/run-analysis saves its own results to sheets.insights.
     // FIX 2026-07-17: removed the writeInsightsToSheet(ins) call that used
     // to run here. The backend (/api/run-analysis) now writes insights to
     // sheets.insights itself, server-side. Keeping this call was double-
