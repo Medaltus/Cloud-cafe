@@ -10,6 +10,18 @@
     },
     "api/run-voc-themes.js": {
       "maxDuration": 300
+    },
+    "api/run-analysis.js": {
+      "maxDuration": 300
+    },
+    "api/run-ppc-strategy-analysis.js": {
+      "maxDuration": 300
+    },
+    "api/run-listing-audit.js": {
+      "maxDuration": 300
+    },
+    "api/write-listing-audit.js": {
+      "maxDuration": 300
     }
   }
 }
