@@ -924,6 +924,8 @@ details.inci-toggle[open] summary::before{content:'▾ ';}
 .opp-body{font-size:12.5px;color:var(--muted);line-height:1.6;}
 /* What's Been Accomplished — image strip + upload controls (from Dazzle Dry's CSS, scoped) */
 #acc-grid .acc-card-images{display:none;gap:6px;margin-top:10px;flex-wrap:wrap;}
+#mx-acc-grid .acc-card-images{display:none;gap:6px;margin-top:10px;flex-wrap:wrap;}
+#mx-acc-grid .opp-card-img{width:64px;height:64px;object-fit:cover;border-radius:6px;border:1px solid var(--border);background:var(--bg);}
 #acc-grid .opp-card-img{width:64px;height:64px;object-fit:cover;border-radius:6px;border:1px solid var(--border);background:var(--bg);}
 #acc-editor .acc-image-inputs{margin-top:10px;padding-top:10px;border-top:1px dashed rgba(0,31,96,0.18);}
 #acc-editor .insight-image-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
@@ -1098,6 +1100,33 @@ details.inci-toggle[open] summary::before{content:'▾ ';}
 .ppc-run-btn .spinner{width:14px;height:14px;border:2px solid rgba(0,31,96,.25);border-top-color:var(--navy);border-radius:50%;animation:spin .7s linear infinite;display:none;}
 .ppc-run-btn.running .spinner{display:block;}
 .ppc-run-btn.running .btn-label{opacity:.7;}
+/* External Events (read-only mode of #page-events) — 2026-12-16, ported from Just Bjorn */
+#page-events.ev-readonly .sheet-link-menu,
+#page-events.ev-readonly .btn-edit,
+#page-events.ev-readonly .insight-editor,
+#page-events.ev-readonly #events-approve-btn,
+#page-events.ev-readonly #events-report-status,
+#page-events.ev-readonly [data-placeholder]:empty{display:none !important;}
+#page-events.ev-readonly .channel-page:not(#ev-strategy):not(.ev-ok) > *:not(.ev-locked-msg){display:none !important;}
+#page-events .ev-locked-msg{display:none;}
+#page-events.ev-readonly .channel-page:not(.ev-ok) > .ev-locked-msg{display:block;background:var(--white);border:1.5px dashed var(--border);border-radius:var(--radius);padding:40px 20px;text-align:center;color:var(--muted);font-size:13px;font-weight:500;}
+.voc-run-btn{display:flex;align-items:center;gap:9px;background:var(--warn);color:#fff;border:none;border-radius:999px;padding:13px 26px;font-size:13px;font-weight:700;cursor:pointer;font-family:var(--font);transition:all .15s;box-shadow:0 2px 8px rgba(200,125,47,.35);}
+.voc-run-btn:hover{box-shadow:0 4px 14px rgba(200,125,47,.5);transform:translateY(-1px);}
+.voc-run-btn:disabled{background:var(--muted);color:#fff;cursor:not-allowed;box-shadow:none;transform:none;}
+.voc-run-btn .spinner{width:14px;height:14px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:none;}
+.voc-run-btn.running .spinner{display:block;}
+.voc-run-btn.running .btn-label{opacity:.7;}
+/* External Inventory (Reviews) — ported from Skinside Seoul */
+.cat-tabs{display:flex;gap:2px;margin-bottom:20px;background:var(--white);border:1px solid var(--border);border-radius:999px;padding:4px;overflow-x:auto;flex-wrap:wrap;}
+.cat-tab{border:none;background:none;font-family:var(--font);font-size:12px;font-weight:600;color:var(--muted);padding:8px 16px;border-radius:999px;cursor:pointer;transition:all .13s;white-space:nowrap;}
+.cat-tab.active{background:var(--navy);color:#fff;}
+.cat-panel{display:none;}
+.cat-panel.active{display:block;}
+.prod-tabs{display:flex;gap:2px;margin-bottom:16px;background:var(--bg);border:1px solid var(--border2);border-radius:999px;padding:3px;overflow-x:auto;flex-wrap:wrap;}
+.prod-tab{border:none;background:none;font-family:var(--font);font-size:11.5px;font-weight:600;color:var(--muted);padding:6px 13px;border-radius:999px;cursor:pointer;white-space:nowrap;}
+.prod-tab.active{background:var(--navy);color:#fff;}
+.prod-panel{display:none;}
+.prod-panel.active{display:block;}
 
 /* ══════════════════════════════════════════════════════════════
    PDF EXPORT — button + hidden report template
@@ -1396,8 +1425,14 @@ details.inci-toggle[open] summary::before{content:'▾ ';}
     <button class="nav-btn" onclick="showPage('marketing-external',this)">
       <svg viewBox="0 0 16 16"><path d="M2 10V6l5-4h2v12H7l-5-4z"/><path d="M9 5.5c1.5.5 3 1.5 3 2.5s-1.5 2-3 2.5"/><path d="M9 3c2.5.8 5 2.5 5 5s-2.5 4.2-5 5"/></svg>Marketing
     </button>
+    <button class="nav-btn" onclick="showPage('events-external',this)">
+      <svg viewBox="0 0 16 16"><rect x="1" y="3" width="14" height="12" rx="1.2"/><path d="M1 7h14M5 1v4M11 1v4"/></svg>Events
+    </button>
 
     <div class="nav-section">Operations</div>
+    <button class="nav-btn" onclick="showPage('fulfillment',this)">
+      <svg viewBox="0 0 16 16"><rect x="1" y="4" width="9" height="8" rx="1"/><path d="M10 7h3l2 2v3h-5V7z"/><circle cx="4.5" cy="13" r="1.3"/><circle cx="12" cy="13" r="1.3"/></svg>Fulfillment
+    </button>
     <button class="nav-btn" onclick="showPage('inventory-external',this)">
       <svg viewBox="0 0 16 16"><path d="M1 5l7-4 7 4v7l-7 4-7-4V5z"/><path d="M8 1v14M1 5l7 4 7-4"/></svg>Inventory
     </button>
@@ -2419,7 +2454,7 @@ details.inci-toggle[open] summary::before{content:'▾ ';}
       <div class="section-label">Key Performance Metrics</div>
       <div class="kpi-row">
         <div class="kpi-card" id="kpi-pct-revenue-invested"><div class="kpi-label">% Revenue Invested</div><div class="kpi-value">5%</div><div class="kpi-mom flat"></div></div>
-        <div class="kpi-card" id="kpi-amazon-fees"><div class="kpi-label">Amazon Fees</div><div class="kpi-value sm">$613.86</div><div class="kpi-mom flat"></div></div>
+        <div class="kpi-card" id="kpi-amazon-fees"><div class="kpi-label">Amazon Fees</div><div class="kpi-value sm">—</div><div class="kpi-mom flat"></div></div>
         <div class="kpi-card" id="kpi-pct-units-ads"><div class="kpi-label">% Units from Ads</div><div class="kpi-value">26%</div><div class="kpi-mom flat"></div></div>
         <div class="kpi-card" id="kpi-ad-clicks"><div class="kpi-label">Ad Clicks</div><div class="kpi-value">272</div><div class="kpi-mom flat">0% MOM</div></div>
         <div class="kpi-card" id="kpi-ad-impressions"><div class="kpi-label">Ad Impressions</div><div class="kpi-value">85K</div><div class="kpi-mom dn">▼ 38% MOM</div></div>
@@ -2558,98 +2593,42 @@ details.inci-toggle[open] summary::before{content:'▾ ';}
        replica. Wired up by initMarketingExternalPage(). -->
   <div class="page" id="page-marketing-external">
     <div class="page-hd">
-      <div><div class="page-title">Marketing</div><div class="page-sub">Brand stewardship · Growth opportunities</div></div>
+      <div><div class="page-title">Marketing</div><div class="page-sub">Insights · Brand stewardship · Growth opportunities</div></div>
     </div>
     <div class="channel-tabs">
-      <button class="ch-tab active" onclick="showChannel('marketing-external','mx-fulfillment-cs',this)">Fulfillment &amp; Customer Service</button>
+      <button class="ch-tab active" onclick="showChannel('marketing-external','mx-insights',this)">Insights</button>
       <button class="ch-tab" onclick="showChannel('marketing-external','mx-stewardship',this)">Brand Stewardship</button>
       <button class="ch-tab" onclick="showChannel('marketing-external','mx-opportunities',this)">Opportunities</button>
     </div>
 
-    <div class="channel-page active" id="mx-fulfillment-cs">
-
-      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:20px;">
-        <div class="kpi-card">
-          <div class="kpi-label">Shipped Orders · Last 30 Days</div>
-          <div class="kpi-value" id="mx-mfc-kpi-shipped30">—</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Our Fulfillment Promise · Last 7 Days</div>
-          <div class="kpi-value" style="color:#1db88a;">100%</div>
-          <div style="font-size:11px;color:var(--muted);margin-top:4px;">Same Day Fulfilled · weekday orders before 1p</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Avg Processing Time · Last 7 Days</div>
-          <div class="kpi-value" id="mx-mfc-kpi-proctime">—</div>
-          <div style="font-size:11px;color:var(--muted);margin-top:4px;">Business days · weekends excluded</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Avg Shipping Cost · Last 7 Days</div>
-          <div class="kpi-value" id="mx-mfc-kpi-shipcost">—</div>
-        </div>
-        <div class="kpi-card" style="opacity:.6;">
-          <div class="kpi-label">Inventory Prepped</div>
-          <div class="kpi-value" style="color:var(--muted);">—</div>
-          <div style="font-size:11px;color:var(--muted);margin-top:4px;">Coming soon</div>
-        </div>
+    <!-- ═══ Insights — added 2026-12-16 per Jaclyn (ported from Just Bjorn): read-only copy of the
+         internal Marketing > Insights tab, ending at the most recently APPROVED month. Same chart
+         code (initSns / renderCategorySalesChart take an opts object); Key Insights come from the
+         approved report row and hide when blank. Wired by initMarketingExternalPage(). ═══ -->
+    <div class="channel-page active" id="mx-insights">
+      <div style="font-size:11.5px;color:var(--muted);margin-bottom:14px;" id="mx-insights-date-note">Loading…</div>
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-title">Unit Sales by Product Category</div>
+        <div style="position:relative;height:320px;"><canvas id="mx-chart-category-sales"></canvas></div>
       </div>
-
-      <div class="ppc-card">
-        <div class="ppc-card-title">Orders Shipped by Date · Last 30 Days</div>
-        <div style="position:relative;height:170px;"><canvas id="mx-mfc-shipped-chart"></canvas></div>
-        <div class="ppc-note" id="mx-mfc-chart-footer">Loading…</div>
+      <div class="card" id="mx-catinsight-card" style="margin-bottom:16px;display:none;">
+        <div class="card-title">Key Insight <span style="font-weight:400;color:var(--muted);">(Product Categories)</span></div>
+        <div class="insight-text key-insight" id="mx-catinsight-text"></div>
       </div>
-
-      <div class="section-label" style="margin-top:4px;">Customer Service</div>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px;margin-top:4px;">
-        <div class="kpi-card">
-          <div class="kpi-label">Reviews Requested</div>
-          <div class="kpi-value" id="mx-mfc-kpi-reviews">—</div>
-          <div style="font-size:11px;color:var(--muted);margin-top:4px;">Helium 10 Follow Up</div>
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-title">Subscriptions</div>
+        <div class="kpi-row" style="grid-template-columns:repeat(2,1fr);margin-bottom:16px;">
+          <div class="kpi-card" id="mx-kpi-active-subs"><div class="kpi-label">Total Active Subscriptions</div><div class="kpi-value">—</div><div class="kpi-mom flat">Loading…</div></div>
+          <div class="kpi-card" id="mx-kpi-retention"><div class="kpi-label">Subscribe &amp; Save Retention 90 Days</div><div class="kpi-value">—</div><div class="kpi-mom flat">Loading…</div></div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Compliance Cases Resolved</div>
-          <div class="kpi-value" id="mx-mfc-kpi-compliance">—</div>
-          <div style="font-size:11px;color:var(--muted);margin-top:4px;" id="mx-mfc-kpi-compliance-sub">Open Cases: —</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Returns Processed</div>
-          <div class="kpi-value" id="mx-mfc-kpi-returns">—</div>
-          <div style="font-size:11px;color:var(--muted);margin-top:4px;" id="mx-mfc-kpi-returns-sub">Return rate: —</div>
-        </div>
+        <div style="font-size:11px;color:var(--muted);font-weight:600;margin-bottom:10px;">Active Subscriptions by Month</div>
+        <div style="position:relative;height:260px;"><canvas id="mx-chart-sns"></canvas></div>
       </div>
-
-      <div class="ppc-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <div class="ppc-card-title" style="margin-bottom:0;">Orders by State · Last 30 Days</div>
-          <div style="display:flex;align-items:center;gap:7px;font-size:11px;color:var(--muted);">
-            <span>Fewer</span>
-            <div style="width:80px;height:7px;border-radius:4px;background:linear-gradient(to right,#dce6f5,#001F60);"></div>
-            <span>More</span>
-          </div>
-        </div>
-        <div style="position:relative;padding:8px 0;">
-          <div class="ff-map-tooltip" id="mx-mfc-map-tip"></div>
-          <svg id="mx-mfc-us-svg" viewBox="0 0 959 593" style="width:100%;height:auto;display:block;"></svg>
-        </div>
-        <div class="ppc-note" id="mx-mfc-map-footer">Loading…</div>
-        <div style="border-top:1px solid var(--border);margin-top:12px;overflow-y:auto;max-height:400px;">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>State</th><th>Orders</th>
-                <th>State</th><th>Orders</th>
-                <th>State</th><th>Orders</th>
-                <th>State</th><th>Orders</th>
-                <th>State</th><th>Orders</th>
-              </tr>
-            </thead>
-            <tbody id="mx-mfc-state-table-body"><tr><td colspan="10" style="color:var(--muted);">Loading…</td></tr></tbody>
-          </table>
-        </div>
+      <div class="card" id="mx-subsinsight-card" style="margin-bottom:16px;display:none;">
+        <div class="card-title">Key Insight <span style="font-weight:400;color:var(--muted);">(Subscriptions)</span></div>
+        <div class="insight-text key-insight" id="mx-subsinsight-text"></div>
       </div>
-
-    </div><!-- /mx-fulfillment-cs -->
+    </div>
 
     <div class="channel-page" id="mx-stewardship">
 
@@ -2658,7 +2637,7 @@ details.inci-toggle[open] summary::before{content:'▾ ';}
       <div class="section-label">Key Performance Metrics</div>
       <div class="kpi-row">
         <div class="kpi-card" id="mx-kpi-pct-revenue-invested"><div class="kpi-label">% Revenue Invested</div><div class="kpi-value">—</div><div class="kpi-mom flat"></div></div>
-        <div class="kpi-card" id="mx-kpi-amazon-fees"><div class="kpi-label">Amazon Fees</div><div class="kpi-value sm">$613.86</div><div class="kpi-mom flat"></div></div>
+        <div class="kpi-card" id="mx-kpi-amazon-fees"><div class="kpi-label">Amazon Fees</div><div class="kpi-value sm">—</div><div class="kpi-mom flat"></div></div>
         <div class="kpi-card" id="mx-kpi-pct-units-ads"><div class="kpi-label">% Units from Ads</div><div class="kpi-value">—</div><div class="kpi-mom flat"></div></div>
         <div class="kpi-card" id="mx-kpi-ad-clicks"><div class="kpi-label">Ad Clicks</div><div class="kpi-value">—</div><div class="kpi-mom flat"></div></div>
         <div class="kpi-card" id="mx-kpi-ad-impressions"><div class="kpi-label">Ad Impressions</div><div class="kpi-value">—</div><div class="kpi-mom flat"></div></div>
@@ -2705,18 +2684,21 @@ details.inci-toggle[open] summary::before{content:'▾ ';}
 
     </div>
     <div class="channel-page" id="mx-opportunities">
-
-      <div class="section-label">Subscribe &amp; Save</div>
-      <div class="kpi-row" style="margin-bottom:20px;">
-        <div class="kpi-card" id="mx-kpi-active-subs"><div class="kpi-label">Active Subscriptions</div><div class="kpi-value" style="font-size:36px;">—</div><div class="kpi-mom flat">Loading…</div></div>
-        <div class="kpi-card" id="mx-kpi-retention"><div class="kpi-label">Subscribe &amp; Save Retention (90 Days)</div><div class="kpi-value" style="font-size:36px;">—</div><div class="kpi-mom flat">Loading…</div></div>
-      </div>
-      <div class="card" style="margin-bottom:20px;">
+      <!-- REBUILT 2026-12-16 per Jaclyn (ported from Just Bjorn): matches the internal Marketing >
+           Opportunities tab, read-only — What's Been Accomplished (with images) + Future Opportunities,
+           from the most recently APPROVED report row. Subscribe & Save lives on Insights. -->
+      <div style="font-size:11.5px;color:var(--muted);margin-bottom:14px;" id="mx-opportunities-date-note">Loading…</div>
+      <div class="card" style="margin-bottom:16px;">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
-          <div class="card-title" style="margin-bottom:0;">Active Subscriptions by Month</div>
-          <div id="legend-mx-sns" style="display:flex;align-items:center;"></div>
+          <div style="display:inline-block;background:var(--sand);border:1px solid rgba(0,31,96,.12);border-radius:4px;padding:3px 10px;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);">What's Been Accomplished</div>
         </div>
-        <div style="position:relative;height:220px;"><canvas id="mx-chart-sns"></canvas></div>
+        <div class="opp-grid" id="mx-acc-grid">
+          <div class="opp-card" id="mx-acc-card-1" style="display:none;"><div class="opp-title" id="mx-acc-title-1"></div><div class="opp-subtitle" id="mx-acc-subtitle-1"></div><div class="opp-body" id="mx-acc-body-1"></div><div class="acc-card-images" id="mx1-images-disp"></div></div>
+          <div class="opp-card" id="mx-acc-card-2" style="display:none;"><div class="opp-title" id="mx-acc-title-2"></div><div class="opp-subtitle" id="mx-acc-subtitle-2"></div><div class="opp-body" id="mx-acc-body-2"></div><div class="acc-card-images" id="mx2-images-disp"></div></div>
+          <div class="opp-card" id="mx-acc-card-3" style="display:none;"><div class="opp-title" id="mx-acc-title-3"></div><div class="opp-subtitle" id="mx-acc-subtitle-3"></div><div class="opp-body" id="mx-acc-body-3"></div></div>
+          <div class="opp-card" id="mx-acc-card-4" style="display:none;"><div class="opp-title" id="mx-acc-title-4"></div><div class="opp-subtitle" id="mx-acc-subtitle-4"></div><div class="opp-body" id="mx-acc-body-4"></div></div>
+        </div>
+        <div id="mx-acc-empty-state" style="display:none;color:var(--muted);font-size:12px;padding:8px 0;">Nothing added for this report.</div>
       </div>
 
       <div class="card" style="margin-bottom:16px;">
@@ -2745,64 +2727,104 @@ details.inci-toggle[open] summary::before{content:'▾ ';}
             <div class="opp-body" id="mx-opp-body-4"></div>
           </div>
         </div>
-        <div id="mx-opp-empty-state" style="display:none;color:var(--muted);font-size:12px;padding:8px 0;">No opportunities added yet.</div>
+        <div id="mx-opp-empty-state" style="display:none;color:var(--muted);font-size:12px;padding:8px 0;">No opportunities added for this report.</div>
       </div>
 
     </div>
   </div>
 
-  <!-- ══ INVENTORY (EXTERNAL) ══ -->
-  <!-- Two tabs: Stock Levels (read-only consignment snapshot) and Inbound
-       Shipments (the ASN pipeline). Styled to visually match Luccini's
-       dashboard reference but built as plain HTML/vanilla JS, reusing
-       évolis's own existing .data-table/.kpi-card/.ppc-card classes where
-       they already cover the need, with a new .asn- prefixed set for the
-       shipment cards and upload modal (see CSS block, adapted from
-       Luccini's InboundTab.module.css onto évolis's own CSS variables).
-       Wired up by initInventoryExternalPage(). -->
-  <div class="page" id="page-inventory-external">
+  <!-- ══ FULFILLMENT (EXTERNAL) ══ -->
+  <!-- Added 2026-12-16 per Jaclyn (ported from Just Bjorn): the same code as the internal
+       Marketing > Fulfillment & Customer Service tab, run with the 'xff-' id prefix,
+       minus the three Customer Service cards. Wired by window.initFulfillmentPage(). -->
+  <div class="page" id="page-fulfillment">
     <div class="page-hd">
-      <div><div class="page-title">Inventory</div><div class="page-sub">Consignment stock levels · Inbound shipment tracking</div></div>
+      <div><div class="page-title">Fulfillment</div><div class="page-sub">Orders shipped · Processing · Where orders go</div></div>
     </div>
 
-    <div class="channel-tabs-row" style="margin-bottom:18px;">
-      <div class="channel-tabs">
-        <button class="ch-tab active" onclick="showChannel('inventory-external','ix-stock',this)">📦 Stock Levels</button>
-      </div>
-    </div>
 
-    <!-- ── Stock Levels ── -->
-    <div class="channel-page active" id="ix-stock">
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px;">
-        <div class="kpi-card" style="border-top:3px solid var(--navy);"><div class="kpi-label">Total SKUs</div><div class="kpi-value" id="ix-kpi-total-skus">—</div><div style="font-size:11px;color:var(--muted);margin-top:4px;">Active products</div></div>
-        <div class="kpi-card" style="border-top:3px solid var(--green);"><div class="kpi-label">Total Units On Hand</div><div class="kpi-value" id="ix-kpi-units-onhand">—</div><div style="font-size:11px;color:var(--muted);margin-top:4px;">Across all SKUs</div></div>
-        <div class="kpi-card" style="border-top:3px solid var(--danger);"><div class="kpi-label">Out of Stock</div><div class="kpi-value" id="ix-kpi-oos">—</div><div style="font-size:11px;color:var(--muted);margin-top:4px;">SKUs at zero</div></div>
-        <div class="kpi-card" style="border-top:3px solid var(--warn);"><div class="kpi-label">Low Stock</div><div class="kpi-value" id="ix-kpi-low">—</div><div style="font-size:11px;color:var(--muted);margin-top:4px;">10 units or fewer</div></div>
+      <div class="page-sub" id="xff-page-sub" style="margin-bottom:14px;">Loading…</div>
+
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:20px;">
+        <div class="kpi-card">
+          <div class="kpi-label" id="xff-lbl-shipped">Shipped Website Orders</div>
+          <div class="kpi-value" id="xff-kpi-shipped30">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Our Fulfillment Promise</div>
+          <div class="kpi-value" style="color:#1db88a;">100%</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px;">Same Day Fulfilled · weekday orders before 1p</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Avg Processing Time</div>
+          <div class="kpi-value" id="xff-kpi-proctime">—</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px;">Business days · weekends excluded</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Avg Shipping Cost</div>
+          <div class="kpi-value" id="xff-kpi-shipcost">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Inventory Prepped</div>
+          <div class="kpi-value" id="xff-kpi-invprepped">—</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px;" id="xff-lbl-invprepped">Units received</div>
+        </div>
       </div>
 
       <div class="ppc-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap;">
-          <input type="text" id="ix-stock-search" placeholder="Search SKU, product name…" style="flex:1;min-width:220px;padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:12.5px;">
-          <div style="display:flex;gap:8px;align-items:center;">
-            <span id="ix-stock-updated" style="font-size:11px;color:var(--muted);"></span>
-            <button class="asn-btn-secondary" onclick="downloadStockLevelsCsv()">⬇ Download CSV</button>
-            <button class="asn-btn-secondary" onclick="loadStockLevelsExternal()">↻ Refresh</button>
+        <div class="ppc-card-title" id="xff-lbl-chart">Website Orders Shipped by Date</div>
+        <div style="position:relative;height:170px;"><canvas id="xff-shipped-chart"></canvas></div>
+        <div class="ppc-note" id="xff-chart-footer">Loading…</div>
+      </div>
+
+      <div class="ppc-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div class="ppc-card-title" style="margin-bottom:0;">Website Orders by State · Last 30 Days</div>
+          <div style="display:flex;align-items:center;gap:7px;font-size:11px;color:var(--muted);">
+            <span>Fewer</span>
+            <div style="width:80px;height:7px;border-radius:4px;background:linear-gradient(to right,#dce6f5,#001F60);"></div>
+            <span>More</span>
           </div>
         </div>
-        <div id="ix-stock-count" style="font-size:11.5px;color:var(--muted);margin-bottom:8px;"></div>
-        <div style="overflow-x:auto;">
+        <div style="position:relative;padding:8px 0;">
+          <div class="ff-map-tooltip" id="xff-map-tip"></div>
+          <svg id="xff-us-svg" viewBox="0 0 959 593" style="width:100%;height:auto;display:block;"></svg>
+        </div>
+        <div class="ppc-note" id="xff-map-footer">Loading…</div>
+        <div style="border-top:1px solid var(--border);margin-top:12px;overflow-y:auto;max-height:400px;">
           <table class="data-table">
-            <thead><tr>
-              <th>SKU</th><th>Product Name</th><th>On Hand</th><th>Inbound</th>
-            </tr></thead>
-            <tbody id="ix-stock-tbody"><tr><td colspan="4" style="text-align:center;padding:20px;color:var(--muted);font-style:italic;">Loading…</td></tr></tbody>
+            <thead>
+              <tr>
+                <th>State</th><th>Orders</th>
+                <th>State</th><th>Orders</th>
+                <th>State</th><th>Orders</th>
+                <th>State</th><th>Orders</th>
+                <th>State</th><th>Orders</th>
+              </tr>
+            </thead>
+            <tbody id="xff-state-table-body"><tr><td colspan="10" style="color:var(--muted);">Loading…</td></tr></tbody>
           </table>
         </div>
-        <div class="ppc-note">ℹ Inbound will populate once an ASN is uploaded for that SKU.</div>
       </div>
+  </div>
+
+  <!-- ══ INVENTORY (EXTERNAL) ══ -->
+  <!-- Replaced 2026-12-16 per Jaclyn — matches Skinside Seoul's external "Inventory" page
+       exactly: Reviews grouped by product category (star distribution + per-product
+       tabs), with a Review Themes card per product (filled by api/run-voc-themes.js,
+       fired from Insights > Insights Log > Run VOC Themes). Wired up by
+       window.initExternalReviews(). The old Stock Levels table is no longer on this page. -->
+  <div class="page" id="page-inventory-external">
+    <div class="page-hd">
+      <div><div class="page-title">Inventory</div><div class="page-sub">Amazon · Last synced —</div></div>
     </div>
 
-
+    <div class="card" style="margin-top:14px;">
+      <div class="card-title">Reviews</div>
+      <div id="ext-reviews-root">
+        <div class="placeholder-block"><div class="ph-icon">⭐</div><div class="ph-title">Loading reviews…</div></div>
+      </div>
+    </div>
   </div>
 
   <!-- ── ASN Upload Modal ── -->
@@ -3981,6 +4003,13 @@ details.inci-toggle[open] summary::before{content:'▾ ';}
               <span class="btn-label">📈 Run PPC Analysis</span>
             </button>
             <div class="last-run-note" id="last-run-ppc">Last run: —</div>
+          </div>
+          <div>
+            <button class="voc-run-btn" id="run-voc-themes-btn" onclick="runVocThemesAnalysis()">
+              <div class="spinner"></div>
+              <span class="btn-label">⭐ Run VOC Themes</span>
+            </button>
+            <div class="last-run-note" id="last-run-voc">Last run: —</div>
           </div>
           <span class="upload-status" id="upload-status" style="align-self:center;"></span>
         </div>
@@ -5255,14 +5284,129 @@ window.eventPair = function (rows, eventName) {
   return { current: by(cy), previous: by(cy - 1) };
 };
 
+// ── External Events approval lock (2026-12-16, ported from Just Bjorn) ──────────
+// An event tab shows its report only when that event's newest year is Approved on the
+// <brand>_events tab of the Report Insights sheet (written by the internal "Approved & Ready" button);
+// otherwise it says "<Event> data coming soon". Strategy has nothing to approve and always shows.
+window.applyEventsApprovalLock = function () {
+  if (window._eventsLockPromise) return window._eventsLockPromise;
+  window._eventsLockPromise = (async function () {
+    const TABS = [
+      { id: 'ev-spring',   eventName: 'Big Spring Sale',             label: 'Big Spring Sale' },
+      { id: 'ev-primeday', eventName: 'Prime Day',                   label: 'Prime Day' },
+      { id: 'ev-pbdd',     eventName: 'Prime Big Deal Days',         label: 'Prime Big Deal Days' },
+      { id: 'ev-bfcm',     eventName: 'Black Friday & Cyber Monday', label: 'BFCM' },
+    ];
+    await Promise.all(TABS.map(async t => {
+      const el = document.getElementById(t.id);
+      if (!el) return;
+      let ok = false;
+      try {
+        const year = await window.getLatestEventYear(t.eventName);
+        if (year && typeof window.reportInsightsFetchRow === 'function') {
+          const row = await window.reportInsightsFetchRow('cloud-cafe_events', { event_name: t.eventName, event_year: String(year) });
+          ok = !!row && String(row.status || '').trim().toLowerCase() === 'approved';
+        }
+      } catch (e) { console.warn('[EventsLock]', t.eventName, e.message); }
+      el.classList.toggle('ev-ok', ok);
+      let msg = el.querySelector(':scope > .ev-locked-msg');
+      if (!ok) {
+        if (!msg) { msg = document.createElement('div'); msg.className = 'ev-locked-msg'; el.insertBefore(msg, el.firstChild); }
+        msg.textContent = `${t.label} data coming soon`;
+      } else if (msg) { msg.remove(); }
+    }));
+  })();
+  return window._eventsLockPromise;
+};
+
 const pageTitles = {
   home:'Home — Cloud Cafe',
   overview:'Overview — Cloud Cafe',sales:'Sales — Cloud Cafe','sales-external':'Sales — Cloud Cafe',marketing:'Marketing — Cloud Cafe','marketing-external':'Marketing — Cloud Cafe',
-  events:'Events — Cloud Cafe',inventory:'Inventory — Cloud Cafe','inventory-external':'Inventory — Cloud Cafe',fulfillment:'Fulfillment — Cloud Cafe',
+  events:'Events — Cloud Cafe','events-external':'Events — Cloud Cafe',inventory:'Inventory — Cloud Cafe','inventory-external':'Inventory — Cloud Cafe',fulfillment:'Fulfillment — Cloud Cafe',
   insights:'Insights — Cloud Cafe',traffic:'Traffic — Cloud Cafe',listing:'Listing Audit — Cloud Cafe',ppc:'PPC — Cloud Cafe',organic:'Organic — Cloud Cafe'
 };
 
+// Amazon Fees KPI (ported from Just Bjorn 2026-12-16) — adds up the "Amazon Estimated fees" column of the
+// Amazon Orders tab (SHEET_ORDERS) for every order dated in the month, with a MOM badge against the month
+// before. Months the tab does not fully cover show "—" (the tab only goes back to its first synced day),
+// and the MOM badge only appears when the prior month is fully covered. Cancelled orders still carry a fee
+// in that column and are included (open decision — skipping them would be one line).
+window.loadAmazonFeesKpi = async function (cardId, year, month) {
+  const card = document.getElementById(cardId);
+  if (!card) return;
+  const valEl = card.querySelector('.kpi-value');
+  const momEl = card.querySelector('.kpi-mom');
+  const blank = () => { if (valEl) valEl.textContent = '—'; if (momEl) { momEl.className = 'kpi-mom flat'; momEl.textContent = ''; } };
+  try {
+    if (!window._amazonFeesPromise) {
+      window._amazonFeesPromise = (async () => {
+        const cfg = window.SHEET_CFG && window.SHEET_CFG.SHEET_ORDERS;
+        if (!cfg || !cfg.fileId) return null;
+        const csv = await fetch(ovCsvUrl(cfg.fileId, cfg.gid) + `&_cb=${Date.now()}`).then(r => r.ok ? r.text() : '').catch(() => '');
+        if (!csv || csv.trim().startsWith('<')) return null;
+        const recs = []; let rec = [], cur = '', inQ = false;
+        for (let i = 0; i < csv.length; i++) {
+          const c = csv[i];
+          if (inQ) { if (c === '"') { if (csv[i + 1] === '"') { cur += '"'; i++; } else inQ = false; } else cur += c; }
+          else if (c === '"') inQ = true;
+          else if (c === ',') { rec.push(cur); cur = ''; }
+          else if (c === '\n') { rec.push(cur); recs.push(rec); rec = []; cur = ''; }
+          else if (c !== '\r') cur += c;
+        }
+        if (cur !== '' || rec.length) { rec.push(cur); recs.push(rec); }
+        if (recs.length < 2) return null;
+        const head = recs[0].map(h => String(h).trim().toLowerCase());
+        let feeIdx = head.findIndex(h => h.indexOf('fee') !== -1); if (feeIdx < 0) feeIdx = 15;
+        let dateIdx = head.indexOf('date'); if (dateIdx < 0) dateIdx = 1;
+        const brandIdx = head.indexOf('brand');
+        const byMonth = {}; let minYmd = null;
+        recs.slice(1).forEach(r => {
+          const d = String(r[dateIdx] || '').trim();
+          let y, m, dd, x;
+          if ((x = /^(\d{4})-(\d{2})-(\d{2})/.exec(d))) { y = +x[1]; m = +x[2]; dd = +x[3]; }
+          else if ((x = /^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/.exec(d))) { m = +x[1]; dd = +x[2]; y = +x[3]; if (y < 100) y += 2000; }
+          else return;
+          if (brandIdx >= 0) { const b = String(r[brandIdx] || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, ''); if (b && b !== 'cloudcafe') return; }
+          const ymd = y * 10000 + m * 100 + dd;
+          if (minYmd === null || ymd < minYmd) minYmd = ymd;
+          const fee = parseFloat(String(r[feeIdx] || '').replace(/[^0-9.\-]/g, '')) || 0;
+          const k = y + '-' + m;
+          byMonth[k] = (byMonth[k] || 0) + fee;
+        });
+        return { byMonth, minYmd };
+      })();
+    }
+    const data = await window._amazonFeesPromise;
+    if (!data || data.minYmd === null) { blank(); return; }
+    const covered = (y, m) => (y * 10000 + m * 100 + 1) >= data.minYmd;
+    if (!covered(year, month)) { blank(); return; }
+    const cur = data.byMonth[year + '-' + month] || 0;
+    if (valEl) valEl.textContent = '$' + cur.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    let py = year, pm = month - 1; if (pm === 0) { pm = 12; py--; }
+    const prev = data.byMonth[py + '-' + pm] || 0;
+    if (momEl) {
+      if (covered(py, pm) && prev > 0) {
+        const p = Math.round(((cur - prev) / prev) * 100);
+        momEl.className = 'kpi-mom ' + (p === 0 ? 'flat' : p > 0 ? 'up' : 'dn');
+        momEl.textContent = (p === 0 ? '' : p > 0 ? '▲ ' : '▼ ') + Math.abs(p) + '% MOM';
+      } else { momEl.className = 'kpi-mom flat'; momEl.textContent = ''; }
+    }
+  } catch (err) {
+    console.warn('[AmazonFees] failed:', err.message);
+    blank();
+  }
+};
+
 function showPage(id, btn) {
+  // External Events (2026-12-16, ported from Just Bjorn): the SAME #page-events in read-only mode — no copy of the
+  // reports to drift. Only events whose newest year is Approved show their report (applyEventsApprovalLock).
+  let eventsReadonly = false;
+  if (id === 'events-external') { eventsReadonly = true; id = 'events'; }
+  if (id === 'events') {
+    const evPage = document.getElementById('page-events');
+    if (evPage) evPage.classList.toggle('ev-readonly', eventsReadonly);
+    if (eventsReadonly && typeof window.applyEventsApprovalLock === 'function') window.applyEventsApprovalLock();
+  }
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
   document.getElementById('page-'+id).classList.add('active');
@@ -5271,6 +5415,8 @@ function showPage(id, btn) {
   if (id === 'overview' && !window._overviewLiveInit && typeof window.initOverviewLive === 'function') window.initOverviewLive();
   if (id === 'ppc' && typeof window.initAdsInsights === 'function') window.initAdsInsights(); // Ads Insights is the PPC page's first tab (ported 2026-12-17)
   if (id === 'traffic' && typeof window.loadTraffic === 'function') window.loadTraffic();
+  if (id === 'inventory-external' && typeof window.initExternalReviews === 'function') window.initExternalReviews();
+  if (id === 'fulfillment' && typeof window.initFulfillmentPage === 'function') window.initFulfillmentPage();
   // Fastest Path to Page 1 lives on the default "Insights" sub-tab of
   // each category, shown immediately on navigating here — load the
   // shared keyword tracker data now rather than waiting for someone to
@@ -5284,12 +5430,12 @@ function showPage(id, btn) {
   const pdfBtn = document.getElementById('pdf-export-btn');
   if (pdfBtn) {
     const exportablePages = ['sales', 'marketing', 'events'];
-    pdfBtn.style.display = exportablePages.includes(id) ? 'flex' : 'none';
+    pdfBtn.style.display = (exportablePages.includes(id) && !eventsReadonly) ? 'flex' : 'none';
   }
   const pdfPicker = document.getElementById('pdf-events-picker');
   if (pdfPicker) {
     const exportablePages = ['sales', 'marketing', 'events'];
-    pdfPicker.style.display = exportablePages.includes(id) ? 'flex' : 'none';
+    pdfPicker.style.display = (exportablePages.includes(id) && !eventsReadonly) ? 'flex' : 'none';
   }
 
   // Auto-init first active channel when navigating to Sales or Marketing
@@ -5304,7 +5450,6 @@ function showPage(id, btn) {
     // Approved month once and kicks off all three channel loads together.
     if (cid && cid.indexOf('x-') === 0) window.initSalesExternalPage();
     if (cid && cid.indexOf('mx-') === 0) window.initMarketingExternalPage();
-    if (cid && cid.indexOf('ix-') === 0) window.initInventoryExternalPage();
     if (cid==='m-stewardship')   window.initStewardshipLive();
     if (cid==='m-fulfillment-cs') window.initMarketingFulfillmentCS();
     if (cid==='s-insights') { if (!window._categorySalesChart) window.loadInsCategoryChart(); if (!window._snsChart) initSns(); }
@@ -5331,7 +5476,6 @@ function showChannel(page, channelId, btn) {
     if (channelId === 's-brand-momentum') window.initBrandMomentum();
     if (channelId.indexOf('x-') === 0)   window.initSalesExternalPage();
     if (channelId.indexOf('mx-') === 0)  window.initMarketingExternalPage();
-    if (channelId.indexOf('ix-') === 0)  window.initInventoryExternalPage();
     if (channelId === 'm-stewardship')   window.initStewardshipLive();
     if (channelId === 's-insights') { if (!window._categorySalesChart) window.loadInsCategoryChart(); if (!window._snsChart) initSns(); }
     if (channelId === 's-reviews') window.loadSalesReviews();
@@ -5591,8 +5735,19 @@ function renderStewardshipCharts(investData, impressData) {
 // sheet from here — every fetch logs the actual column headers it found,
 // so if a guess is wrong it's immediately visible in the console rather
 // than requiring another blind round-trip. Per Jaclyn 2026-07-14.
-async function initSns() {
-  const canvas = document.getElementById('chart-sns');
+async function initSns(opts) {
+  // 2026-12-16 (ported from Just Bjorn): optional opts lets the EXTERNAL Marketing > Insights tab
+  // run this exact same code into its own elements, ignoring months after the approved month.
+  // Called with no argument = unchanged internal behaviour (and the PDF export is untouched).
+  //   opts.ids      { canvas, subs, retention }  element ids (defaults: chart-sns, kpi-active-subs, kpi-retention)
+  //   opts.chartVar name of the window variable that holds the chart (default _snsChart)
+  //   opts.endKey   { year, month } last month to include (month is 1-12)
+  opts = opts || {};
+  const IDS = Object.assign({ canvas: 'chart-sns', subs: 'kpi-active-subs', retention: 'kpi-retention' }, opts.ids || {});
+  const CHART_VAR = opts.chartVar || '_snsChart';
+  const END_KEY = opts.endKey || null;
+  const withinEnd = x => !END_KEY || isNaN(x.y) || isNaN(x.m) || (x.y * 12 + x.m) <= (END_KEY.year * 12 + END_KEY.month);
+  const canvas = document.getElementById(IDS.canvas);
   if (!canvas) return;
 
   function csvUrl(sheetId, gid) {
@@ -5644,8 +5799,8 @@ async function initSns() {
 
   // Subscriptions moved from Marketing > Opportunities to Sales > Insights (2026-10-05),
   // so look the KPI up by its own id instead of by its old parent page.
-  const subsKpiEl = document.querySelector('#kpi-active-subs .kpi-value') || null;
-  const retentionKpiEl = document.querySelector('#kpi-retention .kpi-value') || null;
+  const subsKpiEl = document.querySelector('#' + IDS.subs + ' .kpi-value') || null;
+  const retentionKpiEl = document.querySelector('#' + IDS.retention + ' .kpi-value') || null;
 
   try {
     const [totalsCsv, retentionCsv] = await Promise.all([
@@ -5663,7 +5818,7 @@ async function initSns() {
       const useRows = brandRows.length ? brandRows : rows;
       console.log('[Cloud Cafe][subscriptions] rows after brand filter:', useRows.length, '(', rows.length - useRows.length, 'dropped by brand filter )');
 
-      const withDate = useRows.map(r => ({ row: r, y: parseInt(r.year, 10), m: parseInt(r.month, 10) }));
+      const withDate = useRows.map(r => ({ row: r, y: parseInt(r.year, 10), m: parseInt(r.month, 10) })).filter(withinEnd);
       const sortable = withDate.length > 0 && withDate.every(x => !isNaN(x.y) && !isNaN(x.m));
       if (sortable) withDate.sort((a, b) => (a.y - b.y) || (a.m - b.m));
       if (withDate.length) {
@@ -5708,7 +5863,8 @@ async function initSns() {
           const idx = distinctYears.indexOf(y);
           return idx <= 0 ? '#f4dfd0' : (idx === distinctYears.length - 1 ? '#001f60' : '#6b7ba2');
         });
-        window._snsChart = new Chart(canvas, {
+        if (CHART_VAR !== '_snsChart' && window[CHART_VAR]) { try { window[CHART_VAR].destroy(); } catch (e) {} }
+        window[CHART_VAR] = new Chart(canvas, {
           type: 'bar',
           data: { labels: trimmedLabels, datasets: [{ label: 'Active Subscriptions', data: trimmedValues, backgroundColor: bg }] },
           options: {
@@ -5760,7 +5916,7 @@ async function initSns() {
       // per brand (i.e. it's historical, not a single current snapshot).
       // Detecting that rather than assuming it, so this doesn't silently
       // show a fabricated MOM if the sheet turns out to be snapshot-only.
-      const withDateR = useRows.map(r => ({ row: r, y: parseInt(r.year, 10), m: parseInt(r.month, 10) }));
+      const withDateR = useRows.map(r => ({ row: r, y: parseInt(r.year, 10), m: parseInt(r.month, 10) })).filter(withinEnd);
       const hasHistory = withDateR.length > 1 && withDateR.every(x => !isNaN(x.y) && !isNaN(x.m));
       if (!hasHistory) {
         console.warn('[Cloud Cafe][subscriptions] hasHistory=false — reason:', withDateR.length <= 1 ? ('only ' + withDateR.length + ' row(s) after brand filter, need 2+') : 'year/month not parsing as numbers on every row — check column names/values above');
@@ -5840,6 +5996,7 @@ async function initSns() {
     console.error('[Cloud Cafe][subscriptions] fetch/parse failed:', err);
   }
 }
+window.initSns = initSns;
 
 // Amazon page initialises via initAmazonLive() on first nav click
 
@@ -7525,9 +7682,8 @@ async function initSns() {
         ltdEl.textContent = '$' + Math.round(ltdTotal).toLocaleString();
       }
 
-      // Amazon Fees KPI intentionally left as-is — pending a Finances/Product Fees
-      // API sync (net-new backend job), same shape as AD_SUMMARY. Do not overwrite
-      // with a guess in the meantime.
+      // Amazon Fees — computed from the Amazon Orders tab's fee column (see window.loadAmazonFeesKpi).
+      await window.loadAmazonFeesKpi('kpi-amazon-fees', year, month);
 
     } catch (err) {
       console.warn('[Cloud Cafe] initStewardshipLive failed, charts/KPIs remain at last rendered values:', err.message);
@@ -10373,9 +10529,8 @@ async function initSns() {
         ltdEl.textContent = '$' + Math.round(ltdTotal).toLocaleString();
       }
 
-      // Amazon Fees KPI intentionally left as-is — pending a Finances/Product Fees
-      // API sync (net-new backend job), same shape as AD_SUMMARY. Do not overwrite
-      // with a guess in the meantime.
+      // Amazon Fees — computed from the Amazon Orders tab's fee column (see window.loadAmazonFeesKpi).
+      await window.loadAmazonFeesKpi('mx-kpi-amazon-fees', year, month);
 
     } catch (err) {
       console.warn('[Cloud Cafe] initStewardshipExternal failed, charts/KPIs remain at last rendered values:', err.message);
@@ -10396,405 +10551,6 @@ async function initSns() {
 // mfcLoad* functions use — only the non-parameterized ones needed a real
 // copy, retargeted at the mx- prefixed elements.
 // ══════════════════════════════════════════════════════════════════════════════
-let mxMfcShippedChartInstance = null;
-
-async function mxMfcLoadKpis() {
-  try {
-    const csv = await fetch(ovCsvUrl(window.SHEET_CFG.SHEET_FULFILLMENT_DAILY_SHIPMENTS.fileId, '106183169')).then(r => r.ok ? r.text() : '').catch(() => '');
-    const rows = parseCsvToRows(csv).filter(r => (r.brand || '') === 'cloud-cafe');
-    const map = {};
-    rows.forEach(r => { if (r.metric) map[r.metric] = r.value; });
-
-    const shipped30 = document.getElementById('mx-mfc-kpi-shipped30');
-    const procTime  = document.getElementById('mx-mfc-kpi-proctime');
-    const shipCost  = document.getElementById('mx-mfc-kpi-shipcost');
-
-    if (shipped30) shipped30.textContent = map.shipped_orders_30d ? Number(map.shipped_orders_30d).toLocaleString() : '—';
-    if (procTime)  procTime.textContent  = map.avg_processing_time_7d ? `${map.avg_processing_time_7d} days` : '—';
-    if (shipCost)  shipCost.textContent  = map.avg_shipping_cost_7d ? `$${Number(map.avg_shipping_cost_7d).toFixed(2)}` : '—';
-  } catch (err) {
-    console.warn('[MarketingExternal/FulfillmentCS] KPI load failed:', err.message);
-  }
-}
-
-async function mxMfcLoadShippedChart() {
-  const footer = document.getElementById('mx-mfc-chart-footer');
-  try {
-    const csv = await fetch(ovCsvUrl(window.SHEET_CFG.SHEET_FULFILLMENT_DAILY_SHIPMENTS.fileId, '356984145')).then(r => r.ok ? r.text() : '').catch(() => '');
-    const rows = parseCsvToRows(csv).filter(r => {
-      const day = new Date((r.date || '') + 'T12:00:00').getDay();
-      return day !== 0 && day !== 6;
-    });
-    if (!rows.length) { if (footer) footer.textContent = 'No data yet'; return; }
-
-    const sorted = [...rows].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
-    const last30 = sorted.slice(-30);
-    const labels = last30.map(r => new Date(r.date + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }));
-    const totals = last30.map(r => parseInt(r.orders_shipped, 10) || 0);
-
-    const canvas = document.getElementById('mx-mfc-shipped-chart');
-    if (!canvas) return;
-
-    if (mxMfcShippedChartInstance) {
-      mxMfcShippedChartInstance.data.labels = labels;
-      mxMfcShippedChartInstance.data.datasets[0].data = totals;
-      mxMfcShippedChartInstance.update();
-    } else {
-      mxMfcShippedChartInstance = new Chart(canvas, {
-        type: 'line',
-        data: { labels, datasets: [{
-          label: 'Orders shipped', data: totals,
-          borderColor: '#001F60', backgroundColor: 'rgba(0,31,96,0.07)',
-          borderWidth: 2, pointRadius: 0, pointHoverRadius: 4,
-          pointHoverBackgroundColor: '#001F60', pointHoverBorderColor: '#fff', pointHoverBorderWidth: 2,
-          fill: true, tension: 0.4,
-        }] },
-        options: {
-          responsive: true, maintainAspectRatio: false,
-          interaction: { mode: 'index', intersect: false },
-          plugins: {
-            legend: { display: false },
-            tooltip: {
-              backgroundColor: '#fff', borderColor: 'rgba(0,31,96,0.1)', borderWidth: 1,
-              titleColor: '#001F60', bodyColor: '#6B7BA2', padding: 12, boxWidth: 8, boxHeight: 8,
-              callbacks: { label: ctx => `  ${ctx.parsed.y.toLocaleString()} orders` },
-            },
-          },
-          scales: {
-            x: { border: { display: false }, ticks: { color: '#9ba8c0', maxTicksLimit: 10, maxRotation: 0 }, grid: { display: false } },
-            y: { beginAtZero: true, border: { display: false }, ticks: { color: '#9ba8c0' }, grid: { color: 'rgba(0,31,96,.04)' } },
-          },
-        },
-      });
-    }
-
-    const lastRow = sorted[sorted.length - 1];
-    if (footer) footer.textContent = lastRow ? `Last synced · ${ffFormatEst(lastRow.last_updated) || lastRow.date}` : '';
-  } catch (err) {
-    console.warn('[MarketingExternal/FulfillmentCS] chart load failed:', err.message);
-    if (footer) footer.textContent = 'Error loading';
-  }
-}
-
-async function mxMfcLoadStates() {
-  await ffLoadStatesGeneric(window.SHEET_CFG.SHEET_FULFILLMENT_STATES.fileId, '402779529', 'mx-mfc-us-svg', 'mx-mfc-map-tip', 'mx-mfc-state-table-body', 'mx-mfc-map-footer');
-}
-
-async function mxMfcLoadComplianceCases() {
-  const resolvedEl = document.getElementById('mx-mfc-kpi-compliance');
-  const subEl      = document.getElementById('mx-mfc-kpi-compliance-sub');
-  const reviewsEl  = document.getElementById('mx-mfc-kpi-reviews');
-  try {
-    const csv = await fetch(ovCsvUrl(window.SHEET_CFG.SHEET_CUSTOMER_SERVICE.fileId, window.SHEET_CFG.SHEET_CUSTOMER_SERVICE.gid)).then(r => r.ok ? r.text() : '').catch(() => '');
-    const rows = parseCsvToRows(csv);
-    if (!rows.length) return;
-
-    const sorted = [...rows].sort((a, b) => {
-      const ay = parseInt(a.year, 10) || 0, am = parseInt(a.month, 10) || 0;
-      const by = parseInt(b.year, 10) || 0, bm = parseInt(b.month, 10) || 0;
-      return (ay - by) || (am - bm);
-    });
-    const latest = sorted[sorted.length - 1];
-    if (!latest) return;
-
-    if (resolvedEl) resolvedEl.textContent = latest.compliance_cases_resolved !== '' ? latest.compliance_cases_resolved : '—';
-    if (subEl) subEl.textContent = `Open Cases: ${latest.compliance_cases_open !== '' ? latest.compliance_cases_open : '—'}`;
-    if (reviewsEl) reviewsEl.textContent = latest.reviews_requested !== '' ? Number(latest.reviews_requested).toLocaleString() : '—';
-  } catch (err) {
-    console.warn('[MarketingExternal/FulfillmentCS] compliance cases load failed:', err.message);
-  }
-}
-
-async function mxMfcLoadReturns() {
-  const valEl = document.getElementById('mx-mfc-kpi-returns');
-  const subEl = document.getElementById('mx-mfc-kpi-returns-sub');
-  try {
-    const { year, month } = mfcGetLastFullMonth();
-    const prefix = `${year}-${String(month).padStart(2, '0')}`;
-    const [amzCsv, wmtCsv, webCsv, totalOrdersThisMonth] = await Promise.all([
-      fetch(ovCsvUrl(window.SHEET_CFG.SHEET_RETURNS.fileId, window.SHEET_CFG.SHEET_RETURNS.gid)).then(r => r.ok ? r.text() : '').catch(() => ''),
-      fetch(ovCsvUrl(window.SHEET_CFG.SHEET_WALMART_RETURNS.fileId, window.SHEET_CFG.SHEET_WALMART_RETURNS.gid)).then(r => r.ok ? r.text() : '').catch(() => ''),
-      fetch(ovCsvUrl(window.SHEET_CFG.SHOPIFY_ORDERS_SHEET.fileId, window.SHEET_CFG.SHEET_SHOPIFY_RETURNS.gid)).then(r => r.ok ? r.text() : '').catch(() => ''),
-      getBlendedOrdersForMonth(year, month),
-    ]);
-
-    const stripAccents = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-    const isEvolis = r => stripAccents(r.brand || '').toLowerCase().trim() === 'cloud-cafe';
-    function countReturnsForMonth(csv, dateField) {
-      return parseCsvToRows(csv).filter(isEvolis).filter(r => {
-        return mfcNormalizeDate(r[dateField]).substring(0, 7) === prefix;
-      }).length;
-    }
-    const amzReturnsThisMonth = countReturnsForMonth(amzCsv, 'return_date');
-    const wmtReturnsThisMonth = countReturnsForMonth(wmtCsv, 'return_date');
-    const webReturnsThisMonth = countReturnsForMonth(webCsv, 'refund_date');
-    const returnsThisMonth = amzReturnsThisMonth + wmtReturnsThisMonth + webReturnsThisMonth;
-
-    if (valEl) valEl.textContent = returnsThisMonth.toLocaleString();
-    if (subEl) subEl.textContent = totalOrdersThisMonth > 0 ? `Return rate: ${((returnsThisMonth / totalOrdersThisMonth) * 100).toFixed(1)}%` : 'Return rate: —';
-  } catch (err) {
-    console.warn('[MarketingExternal/FulfillmentCS] returns load failed:', err.message);
-  }
-}
-
-window.initMarketingFulfillmentCSExternal = async function() {
-  if (window._mfcExternalPromise) return window._mfcExternalPromise;
-  window._mfcExternalPromise = Promise.all([
-    mxMfcLoadKpis(), mxMfcLoadShippedChart(), mxMfcLoadStates(), mxMfcLoadReturns(), mxMfcLoadComplianceCases(),
-  ]);
-  return window._mfcExternalPromise;
-};
-
-async function initSnsExternal() {
-  const canvas = document.getElementById('mx-chart-sns');
-  if (!canvas) return;
-
-  function csvUrl(sheetId, gid) {
-    return `https://docs.google.com/spreadsheets/d/${sheetId}/export?format=csv&gid=${gid}`;
-  }
-  function looksLikeCsv(t) {
-    t = (t || '').trim();
-    return t.length > 0 && !t.startsWith('<') && !t.startsWith('{');
-  }
-  function splitCsvLine(line) {
-    const out = []; let cur = ''; let inQ = false;
-    for (let i = 0; i < line.length; i++) {
-      const ch = line[i];
-      if (inQ) {
-        if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; }
-        else if (ch === '"') { inQ = false; }
-        else { cur += ch; }
-      } else {
-        if (ch === '"') inQ = true;
-        else if (ch === ',') { out.push(cur); cur = ''; }
-        else cur += ch;
-      }
-    }
-    out.push(cur);
-    return out;
-  }
-  function csvToRows(text) {
-    const lines = text.replace(/\r/g, '').split('\n').filter(l => l.length > 0);
-    if (lines.length < 2) return [];
-    const headers = splitCsvLine(lines[0]).map(h => h.trim().toLowerCase().replace(/\s+/g, '_'));
-    return lines.slice(1).map(line => {
-      const cells = splitCsvLine(line);
-      const row = {};
-      headers.forEach((h, i) => { row[h] = (cells[i] || '').trim(); });
-      return row;
-    });
-  }
-  function num(v) {
-    if (v === undefined || v === null || v === '') return null;
-    const n = parseFloat(String(v).replace(/[^0-9.\-]/g, ''));
-    return isNaN(n) ? null : n;
-  }
-  function isEvolisRow(row) {
-    const b = (row.brand || '').toLowerCase().trim();
-    return !row.brand || b === 'cloud-cafe';
-  }
-
-  // Same spreadsheet as initStewardshipLive's window.SHEET_CFG.SHEET_STEWARDSHIP_SUMMARY.fileId, different tab.
-
-  const kpiValues = document.querySelectorAll('#mx-opportunities .kpi-value');
-  const subsKpiEl = kpiValues[0] || null;
-  const retentionKpiEl = document.querySelector('#mx-kpi-retention .kpi-value') || null;
-
-  try {
-    const [totalsCsv, retentionCsv] = await Promise.all([
-      fetch(csvUrl(window.SHEET_CFG.SHEET_STEWARDSHIP_SUMMARY.fileId, window.SHEET_CFG.SHEET_STEWARDSHIP_SUMMARY.gid) + `&_cb=${Date.now()}`).then(r => r.ok ? r.text() : (console.warn('[Cloud Cafe][subscriptions] totals sheet fetch not ok:', r.status, r.url), '')).catch(e => (console.warn('[Cloud Cafe][subscriptions] totals sheet fetch error:', e.message), '')),
-      fetch(csvUrl(window.SHEET_CFG.SHEET_SUBSCRIPTIONS.fileId, window.SHEET_CFG.SHEET_SUBSCRIPTIONS.gid) + `&_cb=${Date.now()}`).then(r => r.ok ? r.text() : (console.warn('[Cloud Cafe][subscriptions] retention sheet fetch not ok:', r.status, r.url), '')).catch(e => (console.warn('[Cloud Cafe][subscriptions] retention sheet fetch error:', e.message), '')),
-    ]);
-
-    // ── Active Subscriptions: bar chart + KPI ───────────────────────────
-    if (looksLikeCsv(totalsCsv)) {
-      const rows = csvToRows(totalsCsv);
-      console.log('[Cloud Cafe][subscriptions] totals sheet columns:', rows.length ? Object.keys(rows[0]) : '(no rows)');
-      console.log('[Cloud Cafe][subscriptions] totals sheet total row count (before any filtering):', rows.length);
-
-      const brandRows = rows.filter(isEvolisRow);
-      const useRows = brandRows.length ? brandRows : rows;
-      console.log('[Cloud Cafe][subscriptions] rows after brand filter:', useRows.length, '(', rows.length - useRows.length, 'dropped by brand filter )');
-
-      const withDate = useRows.map(r => ({ row: r, y: parseInt(r.year, 10), m: parseInt(r.month, 10) }));
-      const sortable = withDate.length > 0 && withDate.every(x => !isNaN(x.y) && !isNaN(x.m));
-      if (sortable) withDate.sort((a, b) => (a.y - b.y) || (a.m - b.m));
-      if (withDate.length) {
-        console.log('[Cloud Cafe][subscriptions] full year/month range present in sheet (regardless of whether total_subscriptions is populated):',
-          withDate[0].y + '-' + withDate[0].m, 'to', withDate[withDate.length - 1].y + '-' + withDate[withDate.length - 1].m);
-      }
-
-      const monthAbbr = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-      const labels = [], values = [], years = [];
-      const skipped = [];
-      withDate.forEach(x => {
-        const r = x.row;
-        const total = num(r.total_subscriptions ?? r.total_subs ?? r.subscriptions ?? r.active_subscriptions);
-        if (total === null || total === 0) { skipped.push(x.y + '-' + x.m); return; }
-        const label = (!isNaN(x.y) && !isNaN(x.m)) ? `${monthAbbr[x.m - 1]} '${String(x.y).slice(2)}` : (r.month_label || r.month || r.date || '');
-        labels.push(label);
-        values.push(total);
-        years.push(x.y);
-      });
-      if (skipped.length) {
-        console.warn('[Cloud Cafe][subscriptions] skipped', skipped.length, 'row(s) with no usable total_subscriptions value — these months are NOT in the chart:', skipped.join(', '));
-      }
-
-      // Trailing 13 months only — chronologically sorted already, so this
-      // is just "keep the last 13 of however many months made it through
-      // the filtering above." Confirmed 2026-07-21.
-      const TRAILING_MONTHS = 13;
-      const trimmedLabels = labels.slice(-TRAILING_MONTHS);
-      const trimmedValues = values.slice(-TRAILING_MONTHS);
-      const trimmedYears  = years.slice(-TRAILING_MONTHS);
-
-      console.log('[Cloud Cafe][subscriptions] months actually plotted on the chart (trailing', TRAILING_MONTHS, 'of', labels.length, 'available):', trimmedLabels.join(', '));
-
-      if (values.length) {
-        // Color by calendar year: 2024 sand, 2025 slate, 2026 navy. Falls
-        // back gracefully for any other year (older -> sand-ish, newer ->
-        // navy) so this doesn't quietly break once 2027 data shows up.
-        const YEAR_COLORS = { 2024: '#f4dfd0', 2025: '#6b7ba2', 2026: '#001f60' };
-        const distinctYears = [...new Set(trimmedYears)].sort((a, b) => a - b);
-        const bg = trimmedYears.map(y => {
-          if (YEAR_COLORS[y]) return YEAR_COLORS[y];
-          const idx = distinctYears.indexOf(y);
-          return idx <= 0 ? '#f4dfd0' : (idx === distinctYears.length - 1 ? '#001f60' : '#6b7ba2');
-        });
-        window._snsChartExternal = new Chart(canvas, {
-          type: 'bar',
-          data: { labels: trimmedLabels, datasets: [{ label: 'Active Subscriptions', data: trimmedValues, backgroundColor: bg }] },
-          options: {
-            responsive: true, maintainAspectRatio: false,
-            plugins: { legend: { display: false } },
-            scales: { x: { grid: { display: false } }, y: { grid: { color: 'rgba(0,0,0,0.04)' }, beginAtZero: true } }
-          }
-        });
-        if (subsKpiEl) subsKpiEl.textContent = Math.round(values[values.length - 1]).toLocaleString();
-        const subsMomEl = subsKpiEl ? subsKpiEl.nextElementSibling : null;
-        if (subsMomEl) {
-          if (values.length >= 2 && values[values.length - 2]) {
-            const p = Math.round(((values[values.length - 1] - values[values.length - 2]) / values[values.length - 2]) * 100);
-            const cls = p === 0 ? 'flat' : p > 0 ? 'up' : 'dn';
-            const arrow = p === 0 ? '' : p > 0 ? '▲ ' : '▼ ';
-            subsMomEl.className = 'kpi-mom ' + cls;
-            subsMomEl.textContent = `${arrow}${Math.abs(p)}% MOM`;
-          } else {
-            subsMomEl.className = 'kpi-mom flat';
-            subsMomEl.textContent = '—';
-          }
-        }
-      } else {
-        console.warn('[Cloud Cafe][subscriptions] no total_subscriptions values matched in totals sheet — check window.SHEET_CFG.SHEET_STEWARDSHIP_SUMMARY.gid/column name. Available columns:', rows.length ? Object.keys(rows[0]) : '(none)');
-      }
-    } else {
-      console.warn('[Cloud Cafe][subscriptions] totals sheet did not return CSV (check it is published/shared, and window.SHEET_CFG.SHEET_STEWARDSHIP_SUMMARY.gid is correct).');
-    }
-
-    // ── Subscribe & Save Retention KPI ───────────────────────────────────
-    if (looksLikeCsv(retentionCsv)) {
-      const rows = csvToRows(retentionCsv);
-      console.log('[Cloud Cafe][subscriptions] retention sheet columns:', rows.length ? Object.keys(rows[0]) : '(no rows)');
-      // Strict, explicit brand match on this sheet's own 'brand' column —
-      // NOT the shared isEvolisRow() helper, and deliberately NO fallback
-      // to "use all rows" if zero match. Confirmed 2026-07-28: this sheet
-      // is shared across multiple brands (a real row came back with
-      // brand:"pbj"), and the old fallback silently showed that other
-      // brand's retention value as if it were évolis's own — worse than
-      // showing nothing. Logging every row's actual brand value so a
-      // future mismatch (e.g. a casing/accent variant) is visible
-      // immediately instead of silently falling back to wrong data again.
-      console.log('[Cloud Cafe][subscriptions] retention sheet — raw brand value per row:', JSON.stringify(rows.map(r => ({ year: r.year, month: r.month, brand: r.brand }))));
-      const stripAccentsSns = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-      const useRows = rows.filter(r => stripAccentsSns(r.brand).toLowerCase().trim() === 'cloud-cafe');
-      console.log('[Cloud Cafe][subscriptions] retention rows — total:', rows.length, '— after STRICT brand filter (no fallback):', useRows.length, '— raw year/month per row:', JSON.stringify(useRows.map(r => ({ year: r.year, month: r.month }))));
-
-      // MOM only works if this sheet actually has more than one dated row
-      // per brand (i.e. it's historical, not a single current snapshot).
-      // Detecting that rather than assuming it, so this doesn't silently
-      // show a fabricated MOM if the sheet turns out to be snapshot-only.
-      const withDateR = useRows.map(r => ({ row: r, y: parseInt(r.year, 10), m: parseInt(r.month, 10) }));
-      const hasHistory = withDateR.length > 1 && withDateR.every(x => !isNaN(x.y) && !isNaN(x.m));
-      if (!hasHistory) {
-        console.warn('[Cloud Cafe][subscriptions] hasHistory=false — reason:', withDateR.length <= 1 ? ('only ' + withDateR.length + ' row(s) after brand filter, need 2+') : 'year/month not parsing as numbers on every row — check column names/values above');
-      }
-      if (hasHistory) withDateR.sort((a, b) => (a.y - b.y) || (a.m - b.m));
-
-      function readRetention(r) {
-        if (!r) return null;
-        let v = num(r.retention_90_day ?? r.retention_90 ?? r.retention ?? r.retention_rate ?? r.subscribe_save_retention);
-        if (v !== null && v > 0 && v <= 1) v = v * 100;
-        return v;
-      }
-
-      // Walk backward from the most recent dated row to find the latest
-      // one that actually HAS a retention value — the current calendar
-      // month's row can exist (year/month populated) with retention still
-      // blank if this month isn't finished computing yet. Picking strictly
-      // "the last row by date" regardless of blankness was the actual bug
-      // here: 2026-07's row exists but is blank, while 2026-03 through
-      // 2026-06 all have real 70.4 values. Confirmed via Jaclyn's sheet
-      // screenshot, 2026-07-28.
-      let brandRow = null, prevBrandRow = null;
-      if (hasHistory) {
-        for (let i = withDateR.length - 1; i >= 0; i--) {
-          if (readRetention(withDateR[i].row) === null) continue;
-          brandRow = withDateR[i].row;
-          for (let j = i - 1; j >= 0; j--) {
-            if (readRetention(withDateR[j].row) === null) continue;
-            prevBrandRow = withDateR[j].row;
-            break;
-          }
-          break;
-        }
-      }
-      if (!brandRow) brandRow = useRows[0] || rows[0];
-
-      let retentionVal = readRetention(brandRow);
-      const retentionPrevVal = readRetention(prevBrandRow);
-
-      if (retentionVal !== null) {
-        console.log('[Cloud Cafe][subscriptions] raw retention value:', retentionVal, '— history available for MOM:', hasHistory); console.log('[Cloud Cafe][subscriptions] DEBUG brandRow:', JSON.stringify(brandRow), '— prevBrandRow:', JSON.stringify(prevBrandRow), '— all rows w/ y/m/retention:', JSON.stringify(withDateR.map(x => ({y:x.y, m:x.m, retention_90_day: x.row.retention_90_day}))));
-        if (retentionKpiEl) retentionKpiEl.textContent = Math.round(retentionVal) + '%';
-        // 2026-07-16: was a fragile CSS positional selector
-        // ('#m-opportunities .kpi-row .kpi-card:nth-child(2) .kpi-mom') that
-        // silently returned null if anything about the surrounding markup
-        // didn't match exactly — leaving the static "Loading…" placeholder
-        // untouched forever, with no error anywhere to flag it. Deriving it
-        // from retentionKpiEl.nextElementSibling instead — since that same
-        // reference already correctly resolves (confirmed: the value itself
-        // displays correctly), its next sibling in the same .kpi-card is
-        // guaranteed to be the .kpi-mom div by construction, not by a
-        // selector string that has to happen to still match. Per Jaclyn
-        // 2026-07-16.
-        const retMomEl = retentionKpiEl ? retentionKpiEl.nextElementSibling : null;
-        if (retMomEl) {
-          if (retentionPrevVal) {
-            const ppDiff = Math.round(retentionVal - retentionPrevVal);
-            const cls = ppDiff === 0 ? 'flat' : ppDiff > 0 ? 'up' : 'dn';
-            const arrow = ppDiff === 0 ? '' : ppDiff > 0 ? '▲ ' : '▼ ';
-            retMomEl.className = 'kpi-mom ' + cls;
-            retMomEl.textContent = `${arrow}${Math.abs(ppDiff)}% MOM`;
-          } else {
-            retMomEl.className = 'kpi-mom flat';
-            retMomEl.textContent = '—';
-            if (!hasHistory) console.warn('[Cloud Cafe][subscriptions] retention sheet appears to be a single current-value snapshot (no year/month history per brand) — MOM left blank rather than fabricated.');
-          }
-        } else {
-          console.warn('[Cloud Cafe][subscriptions] retMomEl not found — retentionKpiEl has no nextElementSibling, check #kpi-retention markup.');
-        }
-      } else {
-        console.warn('[Cloud Cafe][subscriptions] no retention value matched in retention sheet — check window.SHEET_CFG.SHEET_SUBSCRIPTIONS.gid/column name. Available columns:', rows.length ? Object.keys(rows[0]) : '(none)');
-      }
-    } else {
-      console.warn('[Cloud Cafe][subscriptions] retention sheet did not return CSV (check it is published/shared, and window.SHEET_CFG.SHEET_SUBSCRIPTIONS.gid is correct).');
-    }
-  } catch (err) {
-    console.error('[Cloud Cafe][subscriptions] fetch/parse failed:', err);
-  }
-}
-
-// ══════════════════════════════════════════════════════════════════════════════
 // MARKETING PAGE (EXTERNAL REPLICA) — orchestrator
 // Brand Stewardship and the Future Opportunities cards lock to the same
 // Approved month Sales does (shared resolver — no second fetch if Sales was
@@ -10811,38 +10567,84 @@ async function initSnsExternal() {
     else { el.style.display = 'none'; }
   }
 
-  async function renderFutureOpportunitiesExternal(key) {
-    const emptyEl = document.getElementById('mx-opp-empty-state');
-    if (!key || typeof window.reportInsightsFetchRow !== 'function') {
-      [1,2,3,4].forEach(n => { const c = document.getElementById(`mx-opp-card-${n}`); if (c) c.style.display = 'none'; });
-      if (emptyEl) { emptyEl.textContent = 'No approved report available yet.'; emptyEl.style.display = 'block'; }
+  // Accomplished card N shows when ANY of its title / subtitle / body (or, for cards 1 and 2, image1-6) is
+  // filled; Opportunity card N shows only when its title is filled (a blank subtitle collapses).
+  async function renderOpportunitiesExternal(key, row) {
+    const IMG_SLOTS = { 1: 6, 2: 6 };
+    const accEmpty = document.getElementById('mx-acc-empty-state');
+    const oppEmpty = document.getElementById('mx-opp-empty-state');
+    if (!key || !row) {
+      [1,2,3,4].forEach(n => {
+        ['mx-acc-card-' + n, 'mx-opp-card-' + n].forEach(id => { const c = document.getElementById(id); if (c) c.style.display = 'none'; });
+      });
+      const msg = key ? null : 'No approved report available yet.';
+      if (accEmpty) { accEmpty.textContent = msg || 'Nothing added for this report.'; accEmpty.style.display = 'block'; }
+      if (oppEmpty) { oppEmpty.textContent = msg || 'No opportunities added for this report.'; oppEmpty.style.display = 'block'; }
       return;
     }
-    try {
-      const row = await window.reportInsightsFetchRow('cloud-cafe', { year: String(key.year), month: String(key.month) });
-      let anyVisible = false;
-      [1,2,3,4].forEach(n => {
-        const title    = row ? (row[`opp${n}_title`]    || '') : '';
-        const subtitle = row ? (row[`opp${n}_subtitle`] || '') : '';
-        const body     = row ? (row[`opp${n}_body`]     || '') : '';
-        const card = document.getElementById(`mx-opp-card-${n}`);
-        if (!card) return;
-        if (title) {
-          anyVisible = true;
-          card.style.display = '';
-          document.getElementById(`mx-opp-title-${n}`).textContent = title;
-          const subEl = document.getElementById(`mx-opp-subtitle-${n}`);
-          if (subtitle) { subEl.textContent = subtitle; subEl.style.display = ''; }
-          else { subEl.textContent = ''; subEl.style.display = 'none'; }
-          document.getElementById(`mx-opp-body-${n}`).textContent = body;
-        } else {
-          card.style.display = 'none';
+    let anyAcc = false, anyOpp = false;
+    [1,2,3,4].forEach(n => {
+      const title    = row[`accomplished${n}_title`]    || '';
+      const subtitle = row[`accomplished${n}_subtitle`] || '';
+      const body     = row[`accomplished${n}_body`]     || '';
+      const urls = [];
+      for (let i = 1; i <= (IMG_SLOTS[n] || 0); i++) {
+        const u = (row[`accomplished${n}_image${i}`] || '').trim();
+        if (/^https?:\/\//i.test(u)) urls.push(u);
+      }
+      const card = document.getElementById(`mx-acc-card-${n}`);
+      if (!card) return;
+      if (title || subtitle || body || urls.length) {
+        anyAcc = true;
+        card.style.display = '';
+        const tEl = document.getElementById(`mx-acc-title-${n}`);
+        tEl.textContent = title; tEl.style.display = title ? '' : 'none';
+        const subEl = document.getElementById(`mx-acc-subtitle-${n}`);
+        if (subtitle) { subEl.textContent = subtitle; subEl.style.display = ''; } else { subEl.textContent = ''; subEl.style.display = 'none'; }
+        document.getElementById(`mx-acc-body-${n}`).textContent = body;
+        const imgEl = document.getElementById(`mx${n}-images-disp`);
+        if (imgEl) {
+          imgEl.innerHTML = '';
+          if (urls.length) {
+            imgEl.style.display = 'flex';
+            urls.forEach(u => {
+              const img = document.createElement('img');
+              img.className = 'opp-card-img'; img.alt = ''; img.src = u;
+              img.onerror = () => { img.style.display = 'none'; };
+              imgEl.appendChild(img);
+            });
+          } else { imgEl.style.display = 'none'; }
         }
-      });
-      if (emptyEl) { emptyEl.textContent = 'No opportunities added for this report.'; emptyEl.style.display = anyVisible ? 'none' : 'block'; }
-    } catch (e) {
-      console.warn('[MarketingExternal] Future Opportunities fetch failed:', e.message);
-    }
+      } else {
+        card.style.display = 'none';
+      }
+    });
+    [1,2,3,4].forEach(n => {
+      const title    = row[`opp${n}_title`]    || '';
+      const subtitle = row[`opp${n}_subtitle`] || '';
+      const body     = row[`opp${n}_body`]     || '';
+      const card = document.getElementById(`mx-opp-card-${n}`);
+      if (!card) return;
+      if (title) {
+        anyOpp = true;
+        card.style.display = '';
+        document.getElementById(`mx-opp-title-${n}`).textContent = title;
+        const subEl = document.getElementById(`mx-opp-subtitle-${n}`);
+        if (subtitle) { subEl.textContent = subtitle; subEl.style.display = ''; } else { subEl.textContent = ''; subEl.style.display = 'none'; }
+        document.getElementById(`mx-opp-body-${n}`).textContent = body;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+    if (accEmpty) { accEmpty.textContent = 'Nothing added for this report.'; accEmpty.style.display = anyAcc ? 'none' : 'block'; }
+    if (oppEmpty) { oppEmpty.textContent = 'No opportunities added for this report.'; oppEmpty.style.display = anyOpp ? 'none' : 'block'; }
+  }
+
+  // Key Insight cards on the external Insights tab: hidden when the report cell is blank.
+  function setKeyInsightCard(cardId, textId, val) {
+    const card = document.getElementById(cardId), txt = document.getElementById(textId);
+    if (val) { if (txt) txt.innerHTML = String(val).replace(/\n/g, '<br>'); if (card) card.style.display = ''; }
+    else if (card) { card.style.display = 'none'; }
   }
 
   window.initMarketingExternalPage = function () {
@@ -10851,26 +10653,32 @@ async function initSnsExternal() {
       const key = await window.resolveApprovedMonth();
 
       const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-      const dateNoteEl = document.getElementById('mx-stewardship-date-note');
-      if (dateNoteEl) {
-        dateNoteEl.textContent = key
-          ? `Showing ${monthNames[key.month-1]} ${key.year} · most recently approved report`
-          : 'No approved report available yet.';
-      }
+      const setNote = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+      const approvedTxt = key ? `Showing ${monthNames[key.month-1]} ${key.year} · most recently approved report` : 'No approved report available yet.';
+      setNote('mx-stewardship-date-note', approvedTxt);
+      setNote('mx-insights-date-note', key ? `Showing through ${monthNames[key.month-1]} ${key.year} · most recently approved report` : 'No approved report available yet.');
+      setNote('mx-opportunities-date-note', approvedTxt);
 
-      // Stewardship + Future Opportunities — locked to the Approved month.
       window.__approvedReportMonth = key;
-      if (key && typeof window.initStewardshipExternal === 'function') {
-        await window.initStewardshipExternal();
-      }
-      await renderFutureOpportunitiesExternal(key);
 
-      // Fulfillment & CS + Subscribe & Save — always live/current, regardless
-      // of whether anything has ever been approved.
-      await Promise.all([
-        typeof window.initMarketingFulfillmentCSExternal === 'function' ? window.initMarketingFulfillmentCSExternal() : null,
-        typeof initSnsExternal === 'function' ? initSnsExternal() : null,
-      ]);
+      // The approved report row is fetched once and shared by Insights + Opportunities.
+      let row = null;
+      if (key && typeof window.reportInsightsFetchRow === 'function') {
+        try { row = await window.reportInsightsFetchRow('cloud-cafe', { year: String(key.year), month: String(key.month) }); }
+        catch (e) { console.warn('[MarketingExternal] approved row fetch failed:', e.message); }
+      }
+      setKeyInsightCard('mx-subsinsight-card', 'mx-subsinsight-text', row && row.subscriptions_key_insight);
+      setKeyInsightCard('mx-catinsight-card', 'mx-catinsight-text', row && row.category_key_insight);
+
+      await renderOpportunitiesExternal(key, row);
+
+      if (key) {
+        await Promise.all([
+          typeof window.initStewardshipExternal === 'function' ? window.initStewardshipExternal() : null,
+          typeof window.initSns === 'function' ? window.initSns({ ids: { canvas: 'mx-chart-sns', subs: 'mx-kpi-active-subs', retention: 'mx-kpi-retention' }, chartVar: '_mxSnsChart', endKey: key }) : null,
+          typeof window.renderCategorySalesChart === 'function' ? window.renderCategorySalesChart({ canvasId: 'mx-chart-category-sales', chartVar: '_mxCategorySalesChart', endKey: key }) : null,
+        ]);
+      }
     })();
     return window.__marketingExternalPromise;
   };
@@ -14209,9 +14017,18 @@ function getProductMaster() {
 // unit_count is split evenly across the SKUs listed on a multi-SKU row
 // (exact for single-SKU rows, which is nearly all of Cloud Cafe's data).
 // ══════════════════════════════════════════════════════════════════════
-window.loadInsCategoryChart = async function () {
-  if (window._categorySalesChart) return;
-  const canvas = document.getElementById('chart-category-sales');
+// 2026-12-16 (ported from Just Bjorn): split into renderCategorySalesChart(opts) so the EXTERNAL
+// Marketing > Insights tab can draw the same chart ending at the approved month.
+//   opts.canvasId  (default chart-category-sales)   opts.chartVar (default _categorySalesChart)
+//   opts.endKey    { year, month } — month is 1-12; the 13-month window ends there
+// loadInsCategoryChart() below is the unchanged internal/PDF entry point.
+window.loadInsCategoryChart = function () { return window.renderCategorySalesChart(); };
+window.renderCategorySalesChart = async function (opts) {
+  opts = opts || {};
+  const CHART_VAR = opts.chartVar || '_categorySalesChart';
+  const END_KEY = opts.endKey || null;
+  if (window[CHART_VAR]) return;
+  const canvas = document.getElementById(opts.canvasId || 'chart-category-sales');
   if (!canvas) return;
   try {
     const hist = window.SHEET_CFG && window.SHEET_CFG.SHEET_ORDERS_HISTORICAL;
@@ -14270,7 +14087,7 @@ window.loadInsCategoryChart = async function () {
 
     // 13 months ending at the LAST COMPLETED month (always shown, even if it has no
     // rows yet) — never the in-progress current month.
-    const nowD = new Date();
+    const nowD = END_KEY ? new Date(END_KEY.year, END_KEY.month, 1) : new Date(); // external: first day of the month AFTER the approved month, so "last completed month" = the approved month
     let endYear = nowD.getFullYear(), endMonth = nowD.getMonth(); // getMonth() is 0-based, so this already equals last month, 1-based
     if (endMonth === 0) { endMonth = 12; endYear--; }
     const periods = [];
@@ -14300,7 +14117,7 @@ window.loadInsCategoryChart = async function () {
       borderRadius: 2,
     }));
 
-    window._categorySalesChart = new Chart(canvas, {
+    window[CHART_VAR] = new Chart(canvas, {
       type: 'bar',
       data: { labels, datasets },
       options: {
@@ -17027,6 +16844,206 @@ async function renderReviewsTab() {
 }
 window.renderReviewsTab = renderReviewsTab;
 
+// ═════════════════════════════════════════════════════════════════
+// EXTERNAL INVENTORY PAGE = REVIEWS (2026-12-16 per Jaclyn) — ported from Skinside Seoul's
+// buildReviewsUI / csRenderReviewThemesCard. Differences for Cloud Cafe, all deliberate:
+//  - rows come from the existing fetchAmazonReviews() (shared Reviews workbook, tab "cloud-cafe");
+//  - category = the Master SKU List's Product Category (brand prefix stripped), falling back to the
+//    review row's own product_category — no hard-coded SKU->category map to keep in sync;
+//  - Review Themes are keyed by the review row's own product_name, the same key
+//    api/run-voc-themes.js writes to the VOC Themes tab's "category" column.
+// ═════════════════════════════════════════════════════════════════
+function csEscapeHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+}
+const CS_RT_SENT = {
+  positive: { color: 'var(--green)', bg: 'rgba(36,233,163,.14)', label: 'Positive' }, // our brand green (#24E9A3), not VBC's darker green — per Jaclyn
+  negative: { color: '#db372d', bg: 'rgba(219,55,45,.08)', label: 'Negative' },
+  mixed:    { color: '#c48a00', bg: 'rgba(196,138,0,.10)', label: 'Mixed' },
+};
+function csRtReviewTime(r) {
+  const v = String((r && r.date) || '').trim();
+  if (/^\d{5}(\.\d+)?$/.test(v)) return Date.UTC(1899, 11, 30) + parseFloat(v) * 86400000;
+  return Date.parse(v) || 0;
+}
+function csRenderReviewThemesCard(themeRow, productReviews) {
+  const muted = t => `<div style="font-size:12px;color:var(--muted);line-height:1.7;">${t}</div>`;
+  let themes = null;
+  if (themeRow && themeRow.themes_json) { try { themes = JSON.parse(themeRow.themes_json); } catch (e) { themes = null; } }
+  const active = (Array.isArray(themes) ? themes : []).filter(t => t && t.status !== 'resolved');
+  const resolved = (Array.isArray(themes) ? themes : []).filter(t => t && t.status === 'resolved');
+  let sub = '', body;
+  if (!active.length && !resolved.length) {
+    body = muted('Themes for this product will appear after the next review-themes run.');
+  } else {
+    const runIso = String(themeRow.date || themeRow.uploaded_at || '').slice(0, 10);
+    const runT = Date.parse(runIso + 'T12:00:00') || Date.now();
+    const cutoff = runT - 730 * 86400000; // run-voc-themes.js RECENT_WINDOW_DAYS
+    const inWindow = (productReviews || []).filter(r => { const t = csRtReviewTime(r); return t && t >= cutoff && t <= runT + 86400000; }).length;
+    const base = inWindow || Number(themeRow.review_count) || 0;
+    const upd = runIso ? new Date(runIso + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
+    sub = `Based on ${base.toLocaleString()} review${base === 1 ? '' : 's'} (last 2 years)${upd ? ' · Updated ' + upd : ''}`;
+    const rows = active.map(t => {
+      const s = CS_RT_SENT[t.sentiment] || CS_RT_SENT.mixed;
+      const n = Number(t.supporting_review_count) || 0;
+      const pct = base ? Math.max(0, Math.min(100, Math.round(n / base * 100))) : 0;
+      const last = /^\d{4}-\d{2}-\d{2}/.test(t.most_recent_review_date || '')
+        ? new Date(t.most_recent_review_date.slice(0, 10) + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : '';
+      return `<div style="padding:12px 0;border-top:1px solid var(--border);">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span style="font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:${s.color};background:${s.bg};border-radius:999px;padding:3px 9px;">${s.label}</span>
+          <span style="font-size:13px;font-weight:700;color:var(--navy);flex:1;min-width:160px;">${csEscapeHtml(t.theme || '')}${t.status === 'new' ? ' <span style="font-size:10px;font-weight:700;color:var(--muted);margin-left:4px;">NEW</span>' : ''}</span>
+          <span style="font-size:11px;color:var(--muted);white-space:nowrap;">${n.toLocaleString()} review${n === 1 ? '' : 's'} · ${pct}%</span>
+        </div>
+        <div style="height:5px;background:var(--bg2);border-radius:999px;margin:8px 0 6px;overflow:hidden;"><div style="height:100%;width:${pct}%;background:${s.color};border-radius:999px;"></div></div>
+        ${t.example_quote ? `<div style="font-size:11.5px;color:var(--muted);font-style:italic;line-height:1.5;">“${csEscapeHtml(t.example_quote)}”${last ? ` <span style="font-style:normal;">— ${last}</span>` : ''}</div>` : ''}
+      </div>`;
+    }).join('');
+    const res = resolved.length
+      ? `<div style="font-size:11px;color:var(--muted);margin-top:10px;">No longer showing up in recent reviews: ${resolved.map(r => csEscapeHtml(r.theme || '')).join(' · ')}</div>` : '';
+    body = (rows || muted('No current themes — everything previously flagged has been resolved.')) + res;
+  }
+  return `<div class="card" style="margin-bottom:16px;">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+      <div class="card-title" style="margin:0;">Review Themes</div>
+      <div style="font-size:11px;color:var(--muted);">${sub}</div>
+    </div>
+    ${body}
+  </div>`;
+}
+
+
+window._csVocThemesPromise = null;
+function csFetchVocThemesByProduct() {
+  if (window._csVocThemesPromise) return window._csVocThemesPromise;
+  window._csVocThemesPromise = (async () => {
+    const out = {};
+    const vocCfg = window.SHEET_CFG && window.SHEET_CFG.SHEET_VOC_THEMES;
+    if (!vocCfg || !vocCfg.fileId) return out;
+    try {
+      const url = (vocCfg.gid != null && vocCfg.gid !== '')
+        ? ovCsvUrl(vocCfg.fileId, vocCfg.gid) + `&_cb=${Date.now()}`
+        : `https://docs.google.com/spreadsheets/d/${vocCfg.fileId}/gviz/tq?tqx=out:csv&sheet=cloud-cafe&_cb=${Date.now()}`;
+      const csv = await fetch(url).then(r => r.ok ? r.text() : '').catch(() => '');
+      parseCsvToRows(csv).forEach(r => {
+        const product = (r.category || '').trim(); // sheet column is still named "category"; its values are product names
+        if (!product) return;
+        if (!out[product] || (r.date || '') >= (out[product].date || '')) out[product] = r;
+      });
+    } catch (e) { console.warn('[CloudCafeReviews] VOC Themes fetch failed:', e.message); }
+    return out;
+  })();
+  return window._csVocThemesPromise;
+}
+function csSlugify(s) {
+  return String(s || 'uncategorized').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || 'uncategorized';
+}
+function csReviewBaseSku(s) { return (s || '').trim().toUpperCase().replace(/-SF$/i, ''); }
+function csRenderStars(rating) {
+  const n = Math.max(0, Math.min(5, Math.round(parseFloat(rating) || 0)));
+  return `<span class="rev-stars-${n}">${'★'.repeat(n)}</span>`;
+}
+function csRenderReviewCard(r) {
+  const purchaseType = /vine/i.test(r.purchase_type || '') ? 'Amazon Vine' : 'Verified Purchase';
+  return `<div class="rev-card">
+      <div class="rev-hdr"><span class="rev-name">${csEscapeHtml(r.reviewer_name)}</span>${csRenderStars(r.star_rating)}<span class="rev-date">${csEscapeHtml(purchaseType)}</span></div>
+      <div class="rev-title">"${csEscapeHtml(r.review_title)}"</div>
+      <div class="rev-body">${csEscapeHtml(r.review_text)}</div>
+    </div>`;
+}
+
+async function buildExternalReviewsUI(rootId, ns) {
+  const root = document.getElementById(rootId);
+  if (!root) return;
+  try {
+    const [allReviews, master, themesByProduct] = await Promise.all([fetchAmazonReviews(), getProductMaster(), csFetchVocThemesByProduct()]);
+    if (!allReviews.length) {
+      root.innerHTML = '<div class="placeholder-block"><div class="ph-icon">⭐</div><div class="ph-title">No review data yet</div></div>';
+      return;
+    }
+    const clean = v => String(v || '').replace(/\u00a0/g, ' ').replace(/^\s*[A-Za-z]{2,4}\s*[•·]\s*/, '').trim();
+    const byCategory = {};
+    allReviews.forEach(r => {
+      const sku = csReviewBaseSku(r.sku);
+      const m = master && master.bySku ? master.bySku[sku] : null;
+      const cat = (m && m.category) || clean(r.product_category) || 'Uncategorized';
+      (byCategory[cat] = byCategory[cat] || []).push(r);
+    });
+    const categories = Object.keys(byCategory).sort();
+
+    const catTabsHtml = categories.map((cat, i) =>
+      `<button class="cat-tab${i===0?' active':''}" onclick="window.__csSelectReviewCategory('${rootId}','${csSlugify(cat)}', this)">${csEscapeHtml(cat)}</button>`
+    ).join('');
+
+    const catPanelsHtml = categories.map((cat, i) => {
+      const catSlug = `${ns}-${csSlugify(cat)}`;
+      const catReviews = byCategory[cat];
+      const byProduct = {};
+      catReviews.forEach(r => {
+        const sku = csReviewBaseSku(r.sku);
+        const key = sku || (r.asin || r.product_name || 'unknown').trim();
+        const label = (r.product_name || '').trim() || (master && master.bySku && master.bySku[sku] && master.bySku[sku].name) || key;
+        (byProduct[key] = byProduct[key] || { label, reviews: [] }).reviews.push(r);
+      });
+      const productKeys = Object.keys(byProduct);
+      const prodTabsHtml = productKeys.map((key, j) =>
+        `<button class="prod-tab${j===0?' active':''}" onclick="window.__csSelectReviewProduct('${rootId}','${catSlug}','${csSlugify(key)}', this)">${csEscapeHtml(byProduct[key].label)}</button>`
+      ).join('');
+      const prodPanelsHtml = productKeys.map((key, j) => {
+        const sorted = byProduct[key].reviews.slice().sort((a,b) => (Date.parse(b.date)||0) - (Date.parse(a.date)||0));
+        const top5 = sorted.slice(0,5);
+        return `<div class="prod-panel${j===0?' active':''}" id="prodpanel-${catSlug}-${csSlugify(key)}">
+          ${csRenderReviewThemesCard(themesByProduct[byProduct[key].label] || null, byProduct[key].reviews)}
+          ${top5.length ? top5.map(csRenderReviewCard).join('') : '<div style="color:var(--muted);font-size:12px;">No reviews found for this product.</div>'}
+        </div>`;
+      }).join('');
+
+      return `<div class="cat-panel${i===0?' active':''}" id="catpanel-${catSlug}">
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-title">Star Rating Distribution — ${csEscapeHtml(cat)}</div>${revRenderStarDistribution(catReviews)}
+        </div>
+        <div class="prod-tabs">${prodTabsHtml}</div>
+        <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px;">Select Reviews — ${csEscapeHtml(cat)}</div>
+        ${prodPanelsHtml}
+      </div>`;
+    }).join('');
+
+    root.innerHTML = `<div class="cat-tabs">${catTabsHtml}</div>${catPanelsHtml}`;
+  } catch (err) {
+    console.warn('[CloudCafeReviews:' + ns + '] failed:', err.message);
+    root.innerHTML = `<div class="placeholder-block">
+      <div class="ph-icon">⭐</div>
+      <div class="ph-title">Error loading reviews</div>
+      <div class="ph-sub">${csEscapeHtml(err.message)}</div>
+      <button class="btn-edit" style="margin-top:10px;" onclick="window.__csRetryReviews('${rootId}','${ns}')">↻ Retry</button>
+    </div>`;
+  }
+}
+window.initExternalReviews = function () {
+  if (window._csExtReviewsPromise) return window._csExtReviewsPromise;
+  window._csExtReviewsPromise = buildExternalReviewsUI('ext-reviews-root', 'ext');
+  return window._csExtReviewsPromise;
+};
+window.__csRetryReviews = function () { window._csExtReviewsPromise = null; window.initExternalReviews(); };
+window.__csSelectReviewCategory = function (rootId, catSlug, btn) {
+  const root = document.getElementById(rootId);
+  if (!root) return;
+  root.querySelectorAll('.cat-tab').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  root.querySelectorAll('.cat-panel').forEach(p => p.classList.remove('active'));
+  const panel = document.getElementById(`catpanel-ext-${catSlug}`);
+  if (panel) panel.classList.add('active');
+};
+window.__csSelectReviewProduct = function (rootId, catSlug, prodSlug, btn) {
+  const scope = document.getElementById(`catpanel-${catSlug}`);
+  if (!scope) return;
+  scope.querySelectorAll('.prod-tab').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  scope.querySelectorAll('.prod-panel').forEach(p => p.classList.remove('active'));
+  const panel = document.getElementById(`prodpanel-${catSlug}-${prodSlug}`);
+  if (panel) panel.classList.add('active');
+};
+
 // ═══════════════════════════════════════════════════════════════════
 // PPC PAGE — Search Terms panels (Opportunities tab) + Product
 // Performance table (Blended Context tab), pulled live instead of
@@ -19126,16 +19143,16 @@ function mfcMonthLabel(year, month) {
   return new Date(year, month - 1, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
 }
 
-async function mfcLoadKpis() {
+async function mfcLoadKpis(P = 'mfc-') {
   try {
     const { year, month, } = mfcGetLastFullMonth();
     const monthLabel = mfcMonthLabel(year, month);
-    const lblShipped = document.getElementById('mfc-lbl-shipped');
+    const lblShipped = document.getElementById(P + 'lbl-shipped');
     if (lblShipped) lblShipped.textContent = `Shipped Website Orders • ${monthLabel}`;
 
     // Date-range subtitle, same format as the Sales page's own page-sub
     // ("Jun 1 – Jun 30, 2026 · Last full month").
-    const subEl = document.getElementById('mfc-page-sub');
+    const subEl = document.getElementById(P + 'page-sub');
     if (subEl) {
       const monthNamesShort = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
       const lastDay = new Date(year, month, 0).getDate();
@@ -19155,7 +19172,7 @@ async function mfcLoadKpis() {
       return day !== 0 && day !== 6 && d.getFullYear() === year && (d.getMonth() + 1) === month;
     });
     const shippedTotal = dailyRows.reduce((s, r) => s + (parseInt(r.orders_shipped, 10) || 0), 0);
-    const shipped30El = document.getElementById('mfc-kpi-shipped30');
+    const shipped30El = document.getElementById(P + 'kpi-shipped30');
     if (shipped30El) shipped30El.textContent = shippedTotal.toLocaleString();
 
     // Avg Processing Time / Avg Shipping Cost: the _kpis tab this reads
@@ -19169,8 +19186,8 @@ async function mfcLoadKpis() {
     const kpiRows = parseCsvToRows(kpisCsv).filter(r => (r.brand || '') === 'cloud-cafe');
     const map = {};
     kpiRows.forEach(r => { if (r.metric) map[r.metric] = r.value; });
-    const procTime = document.getElementById('mfc-kpi-proctime');
-    const shipCost  = document.getElementById('mfc-kpi-shipcost');
+    const procTime = document.getElementById(P + 'kpi-proctime');
+    const shipCost  = document.getElementById(P + 'kpi-shipcost');
     if (procTime) procTime.textContent = map.avg_processing_time_7d ? `${map.avg_processing_time_7d} days` : '—';
     if (shipCost)  shipCost.textContent  = map.avg_shipping_cost_7d ? `$${Number(map.avg_shipping_cost_7d).toFixed(2)}` : '—';
   } catch (err) {
@@ -19178,12 +19195,12 @@ async function mfcLoadKpis() {
   }
 }
 
-async function mfcLoadShippedChart() {
-  const footer = document.getElementById('mfc-chart-footer');
+async function mfcLoadShippedChart(P = 'mfc-') {
+  const footer = document.getElementById(P + 'chart-footer');
   try {
     const { year, month } = mfcGetLastFullMonth();
     const monthLabel = mfcMonthLabel(year, month);
-    const lblChart = document.getElementById('mfc-lbl-chart');
+    const lblChart = document.getElementById(P + 'lbl-chart');
     if (lblChart) lblChart.textContent = `Website Orders Shipped by Date • ${monthLabel}`;
 
     const csv = await fetch(ovCsvUrl(window.SHEET_CFG.SHEET_FULFILLMENT_DAILY_SHIPMENTS.fileId, '356984145')).then(r => r.ok ? r.text() : '').catch(() => '');
@@ -19199,7 +19216,7 @@ async function mfcLoadShippedChart() {
     const labels = sorted.map(r => new Date(r.date + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }));
     const totals = sorted.map(r => parseInt(r.orders_shipped, 10) || 0);
 
-    const canvas = document.getElementById('mfc-shipped-chart');
+    const canvas = document.getElementById(P + 'shipped-chart');
     if (!canvas) return;
 
     // CONFIRMED FIX 2026-07-22 — update in place instead of destroy()+
@@ -19216,12 +19233,18 @@ async function mfcLoadShippedChart() {
     // after three other theories were disproven with real console data,
     // this eliminates the repeated-reuse pattern entirely rather than
     // trying to explain why it might matter.
-    if (mfcShippedChartInstance) {
-      mfcShippedChartInstance.data.labels = labels;
-      mfcShippedChartInstance.data.datasets[0].data = totals;
-      mfcShippedChartInstance.update();
+    // One chart per element-id prefix: the internal tab ('mfc-') keeps
+    // mfcShippedChartInstance / window.mfcShippedChartInstance (the PDF export
+    // reads it); any other prefix (external Fulfillment page, 'xff-') is kept in
+    // window._mfcChartByPrefix so it can never overwrite the internal one.
+    window._mfcChartByPrefix = window._mfcChartByPrefix || {};
+    let _inst = (P === 'mfc-') ? mfcShippedChartInstance : (window._mfcChartByPrefix[P] || null);
+    if (_inst) {
+      _inst.data.labels = labels;
+      _inst.data.datasets[0].data = totals;
+      _inst.update();
     } else {
-      mfcShippedChartInstance = window.mfcShippedChartInstance = new Chart(canvas, {
+      _inst = new Chart(canvas, {
         type: 'line',
         data: { labels, datasets: [{
           label: 'Orders shipped', data: totals,
@@ -19248,6 +19271,7 @@ async function mfcLoadShippedChart() {
         },
       });
     }
+    if (P === 'mfc-') { mfcShippedChartInstance = window.mfcShippedChartInstance = _inst; } else { window._mfcChartByPrefix[P] = _inst; }
 
     const lastRow = sorted[sorted.length - 1];
     if (footer) footer.textContent = lastRow ? `Last synced · ${ffFormatEst(lastRow.last_updated) || lastRow.date}` : '';
@@ -19257,8 +19281,8 @@ async function mfcLoadShippedChart() {
   }
 }
 
-async function mfcLoadStates() {
-  await ffLoadStatesGeneric(window.SHEET_CFG.SHEET_FULFILLMENT_STATES.fileId, '402779529', 'mfc-us-svg', 'mfc-map-tip', 'mfc-state-table-body', 'mfc-map-footer');
+async function mfcLoadStates(P = 'mfc-') {
+  await ffLoadStatesGeneric(window.SHEET_CFG.SHEET_FULFILLMENT_STATES.fileId, '402779529', P + 'us-svg', P + 'map-tip', P + 'state-table-body', P + 'map-footer');
 }
 
 // Returns Processed + return rate. Rate = returns in the last 30 days ÷
@@ -19480,12 +19504,12 @@ async function mfcSumReceivedQtyForAsn(driveUrl) {
   return sum;
 }
 
-async function mfcLoadInventoryPrepped() {
-  const el = document.getElementById('mfc-kpi-invprepped');
+async function mfcLoadInventoryPrepped(P = 'mfc-') {
+  const el = document.getElementById(P + 'kpi-invprepped');
   if (!el) return;
   try {
     const { year, month } = mfcGetLastFullMonth();
-    const lbl = document.getElementById('mfc-lbl-invprepped');
+    const lbl = document.getElementById(P + 'lbl-invprepped');
     if (lbl) lbl.textContent = `Units received in ${mfcMonthLabel(year, month)}`;
 
     const csv = await fetch(mfcGvizCsvUrl(MFC_ASN_TRACKER_SHEET_ID, MFC_ASN_TRACKER_TAB)).then(r => r.ok ? r.text() : '').catch(() => '');
@@ -19508,6 +19532,18 @@ async function mfcLoadInventoryPrepped() {
 
 window.initMarketingFulfillmentCS = async function() {
   await Promise.all([mfcLoadKpis(), mfcLoadShippedChart(), mfcLoadStates(), mfcLoadReturns(), mfcLoadComplianceCases(), mfcLoadInventoryPrepped()]);
+};
+
+// External Fulfillment page (2026-12-16 per Jaclyn, ported from Just Bjorn): the exact
+// same loaders as the internal Marketing > Fulfillment & CS tab, run into the
+// 'xff-' element ids, minus the three Customer Service cards. Like the internal
+// tab it covers the last full month.
+window.initFulfillmentPage = function () {
+  if (window._xffPromise) return window._xffPromise;
+  window._xffPromise = Promise.all([
+    mfcLoadKpis('xff-'), mfcLoadShippedChart('xff-'), mfcLoadStates('xff-'), mfcLoadInventoryPrepped('xff-'),
+  ]);
+  return window._xffPromise;
 };
 
 
@@ -19917,6 +19953,35 @@ async function runPpcStrategyAnalysis() {
   } finally { btn.classList.remove('running'); btn.disabled = false; }
 }
 
+// Added 2026-12-16 per Jaclyn (ported from Skinside Seoul) — manual trigger for
+// api/run-voc-themes.js, which fills the Review Themes cards on the external
+// Inventory page. Same pattern as the buttons above it; the endpoint answers
+// { ok:true, categories:[...] } (one entry per product processed).
+async function runVocThemesAnalysis() {
+  const btn = document.getElementById('run-voc-themes-btn');
+  const st = document.getElementById('upload-status');
+  btn.classList.add('running'); btn.disabled = true;
+  try {
+    st.textContent = 'Running VOC Themes…'; st.className = 'upload-status';
+    const res = await fetch('/api/run-voc-themes', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ brand: INSIGHTS_BRAND_TAB }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || ('Request failed: ' + res.status));
+    const n = (data.categories || []).length;
+    st.textContent = `✓ Done — ${n} product${n === 1 ? '' : 's'} — ` + new Date().toLocaleTimeString();
+    st.className = 'upload-status success';
+    window._csVocThemesPromise = null; // next visit to the external Inventory page re-reads the themes
+    window._csExtReviewsPromise = null;
+    if (typeof window.loadLastRunDates === 'function') window.loadLastRunDates();
+  } catch (err) {
+    console.error(err);
+    st.textContent = '✗ ' + err.message; st.className = 'upload-status error';
+  } finally { btn.classList.remove('running'); btn.disabled = false; }
+}
+
 // Added 2026-08-07 per Jaclyn — shows when each of the 3 buttons above
 // was last successfully run, read from the same sheets each one writes
 // to (not a separately-tracked "last run" record). Runs on page load so
@@ -19971,6 +20036,22 @@ async function loadLastRunDates() {
     const el = document.getElementById('last-run-ppc');
     if (el) el.textContent = formatLastRun(latest);
   } catch (err) { console.warn('[LastRun] ppc failed:', err.message); }
+
+  // Run VOC Themes — most recent `uploaded_at` on this brand's tab of the VOC Themes
+  // workbook (one tab per brand, looked up by tab name since the tab is created on first run).
+  try {
+    const vocCfg = window.SHEET_CFG.SHEET_VOC_THEMES;
+    if (vocCfg && vocCfg.fileId) {
+      const url = (vocCfg.gid != null && vocCfg.gid !== '')
+        ? ovCsvUrl(vocCfg.fileId, vocCfg.gid)
+        : `https://docs.google.com/spreadsheets/d/${vocCfg.fileId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(INSIGHTS_BRAND_TAB)}&_cb=${Date.now()}`;
+      const csv = await fetch(url).then(r => r.ok ? r.text() : '').catch(() => '');
+      const rows = parseCsvToRows(csv);
+      const latest = rows.reduce((max, r) => (isValidDateStr(r.uploaded_at) && r.uploaded_at > max ? r.uploaded_at : max), '');
+      const el = document.getElementById('last-run-voc');
+      if (el) el.textContent = formatLastRun(latest);
+    }
+  } catch (err) { console.warn('[LastRun] voc themes failed:', err.message); }
 }
 window.loadLastRunDates = loadLastRunDates;
 
